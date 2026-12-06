@@ -132,9 +132,9 @@ function mapSVG(here) {
   <rect width="${W}" height="${H}" filter="url(#${uid}r)"/>`;
   // Salzsee und Senken: helle, flache Flächen
   h += `<path d="M306 366 L322 350 L350 344 L372 336 L404 340 L432 334 L462 344 L486 358 L480 378 L452 392 L420 398 L388 394 L356 400 L326 392 L310 380Z" fill="#C9A66B" fill-opacity=".22"/>`;
-  
+
   // Krater (alter Einschlag) im Süden
-  
+
   // Stausee und Colorado
   h += `<path d="M690 0 C 740 30 820 20 860 50 V 150 C 820 170 770 150 740 180 C 722 196 712 200 708 206 C 700 180 676 120 690 0Z" fill="#05070a" fill-opacity=".72" stroke="#9FB7C4" stroke-opacity=".35"/>`;
   h += `<path d="M708 206 C 716 250 690 300 712 360 S 750 470 730 540 S 744 600 750 620" fill="none" stroke="#05070a" stroke-opacity=".8" stroke-width="10"/><path d="M708 206 C 716 250 690 300 712 360 S 750 470 730 540 S 744 600 750 620" fill="none" stroke="#9FB7C4" stroke-opacity=".35" stroke-width="1.2"/>`;
@@ -176,7 +176,7 @@ function mapSVG(here) {
   // Gebietsnamen
   h += `<text class="reg" x="230" y="120">Gebiet der NCR</text><text class="reg" x="830" y="440" text-anchor="end">Ostufer</text><text class="reg" x="260" y="600">Mojave</text>`;
   // Vignette und Rahmen mit Skala, Eckwinkeln und Fadenkreuzen
-  
+
   h += `<rect width="${W}" height="${H}" fill="url(#${uid}v)"/>`;
   let fr = `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" fill="none" stroke="#FFB642" stroke-opacity=".5"/>`;
   for (let x = 20; x < W - 10; x += 10) { const L = x % 100 === 0 ? 9 : 4; fr += `<path d="M${x} 6v${L}M${x} ${H - 6}v-${L}"/>`; }
