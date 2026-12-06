@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Drahtlande</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-place="nacht">
+<header>
+<svg class="sky" id="sky" viewBox="0 0 860 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<div class="brand"><h1>Die Drahtlande</h1><p class="sub">Eine interaktive Geschichte nach Fallout: New Vegas</p></div>
+</header>
+<div class="wrap">
+<div class="bar"><button id="back" type="button">Zurück</button><button id="hum" type="button">Summen an</button><button id="restart" type="button">Neu beginnen</button></div>
+<div class="trust" id="trust"></div>
+<main class="scene" id="scene" aria-live="polite"></main>
+<details><summary>Merkzeichen und Werte (für Tests)</summary><div id="debug"></div></details>
+<p class="note">Prototyp. Die Geschichte kommt komplett aus drahtlande_story.json, diese Seite ist nur die Engine. Gestaltung: eigene Umsetzung nach der Designanalyse zu Fallout: New Vegas, ohne Original-Assets.</p>
+</div>
+<script src="js/engine.js"></script>
+</body>
+</html>

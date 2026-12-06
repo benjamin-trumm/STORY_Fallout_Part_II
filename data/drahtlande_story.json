@@ -1,0 +1,3280 @@
+{
+  "meta": {
+    "title": "Die Drahtlande",
+    "subtitle": "Eine interaktive Geschichte nach Fallout: New Vegas",
+    "language": "de",
+    "version": "1.0",
+    "start": "a1_prolog",
+    "author": "Gurt_420",
+    "notes": "Auf Grundlage von „Story und Struktur: Die Drahtlande“ und „Figur und Welt“."
+  },
+  "variables": {
+    "trust": {
+      "ncr": {
+        "label": "Mojave-Verwaltung der NCR",
+        "short": "NCR",
+        "start": 5,
+        "min": 0,
+        "max": 10,
+        "color": "#6FD3FF"
+      },
+      "gen": {
+        "label": "Lichtgenossenschaft",
+        "short": "Genossenschaft",
+        "start": 4,
+        "min": 0,
+        "max": 10,
+        "color": "#F2B544"
+      },
+      "asche": {
+        "label": "Die Asche",
+        "short": "Asche",
+        "start": 2,
+        "min": 0,
+        "max": 10,
+        "color": "#8B3A1E"
+      }
+    },
+    "relationship_levels": [
+      {
+        "min": 0,
+        "max": 1,
+        "label": "Feindselig"
+      },
+      {
+        "min": 2,
+        "max": 3,
+        "label": "Misstrauisch"
+      },
+      {
+        "min": 4,
+        "max": 5,
+        "label": "Neutral"
+      },
+      {
+        "min": 6,
+        "max": 7,
+        "label": "Vertraut"
+      },
+      {
+        "min": 8,
+        "max": 10,
+        "label": "Verbündet"
+      }
+    ],
+    "haltung": {
+      "soldatin": {
+        "label": "Die Soldatin",
+        "start": 0
+      },
+      "flickerin": {
+        "label": "Die Flickerin",
+        "start": 0
+      },
+      "ostufer": {
+        "label": "Das Kind vom Ostufer",
+        "start": 0
+      }
+    },
+    "counters": {
+      "beweis": {
+        "label": "Beweisstücke gegen Operation Erdung",
+        "start": 0
+      },
+      "spuren": {
+        "label": "Erledigte Spuren im zweiten Akt",
+        "start": 0
+      }
+    },
+    "spur": {
+      "ncr": false,
+      "gen": false,
+      "asche": false
+    },
+    "flags": {
+      "funk": {
+        "type": "enum",
+        "values": [
+          "meldung",
+          "notbruecke",
+          "stille"
+        ],
+        "desc": "Antwort am Funk im Prolog"
+      },
+      "marken_witwe": {
+        "type": "bool",
+        "desc": "Tess hat Marta ihre Brennstunden geschenkt"
+      },
+      "abzweig": {
+        "type": "bool",
+        "desc": "Tess hat Martas Pumpe illegal angeklemmt"
+      },
+      "zeichen": {
+        "type": "enum",
+        "values": [
+          "gezeigt",
+          "verschwiegen"
+        ],
+        "desc": "Merkzeichen: Stammeszeichen Venn gezeigt oder verschwiegen"
+      },
+      "brandt_versprechen": {
+        "type": "bool",
+        "desc": "Tess hat Brandt versprochen, die Abzweigungen nicht zu melden"
+      },
+      "brandt_gespraech": {
+        "type": "bool",
+        "desc": "Tess hat Brandt nach seinem Austritt gefragt"
+      },
+      "livia_bote": {
+        "type": "bool",
+        "desc": "Tess hat Livia den Passierschein besorgt"
+      },
+      "feuer": {
+        "type": "enum",
+        "values": [
+          "eingegriffen",
+          "untersucht",
+          "geloescht"
+        ],
+        "desc": "Verhalten beim Transformatorbrand"
+      },
+      "zuender_fund": {
+        "type": "bool",
+        "desc": "Militärischer Zünder gefunden"
+      },
+      "venn_offen": {
+        "type": "bool",
+        "desc": "Offenes Gespräch mit Venn über den Damm"
+      },
+      "funk_erdung": {
+        "type": "bool",
+        "desc": "Funkspruch „Erdung bestätigt“ gehört"
+      },
+      "erdung_papier": {
+        "type": "bool",
+        "desc": "Liste aus dem Depot mitgenommen"
+      },
+      "venn_gefragt": {
+        "type": "bool",
+        "desc": "Venn direkt nach Operation Erdung gefragt"
+      },
+      "weggesehen": {
+        "type": "bool",
+        "desc": "Depot ignoriert"
+      },
+      "brandt_verraten": {
+        "type": "bool",
+        "desc": "Brandts Abzweigungen an die NCR verraten"
+      },
+      "venn_zweifel": {
+        "type": "bool",
+        "desc": "Venn zweifelt offen an seinen Befehlen"
+      },
+      "kiko_gewarnt": {
+        "type": "bool",
+        "desc": "Kiko vor Opfern gewarnt"
+      },
+      "zuender_sabotiert": {
+        "type": "bool",
+        "desc": "Kikos Zünder heimlich unbrauchbar gemacht"
+      },
+      "kiko_plan": {
+        "type": "bool",
+        "desc": "Kikos Plan bekannt"
+      },
+      "kiko": {
+        "type": "enum",
+        "values": [
+          "gestoppt",
+          "gedeckt",
+          "gemeldet"
+        ],
+        "desc": "Merkzeichen: Kiko gestoppt, gedeckt oder gemeldet"
+      },
+      "furt": {
+        "type": "bool",
+        "desc": "Durch die Furt übergesetzt"
+      },
+      "posten_wissen": {
+        "type": "bool",
+        "desc": "NCR-Posten wissen von der Überfahrt"
+      },
+      "name_teshka": {
+        "type": "bool",
+        "desc": "Tess nimmt ihren echten Namen an"
+      },
+      "asche_forderung": {
+        "type": "bool",
+        "desc": "Forderungen der Asche sachlich erfragt"
+      },
+      "mordax": {
+        "type": "enum",
+        "values": [
+          "verraten",
+          "geschwiegen",
+          "gestellt"
+        ],
+        "desc": "Merkzeichen: Mordax bei Haskel verraten"
+      },
+      "hof_gesehen": {
+        "type": "bool",
+        "desc": "Venns Trupp beim Wegräumen gesehen"
+      },
+      "mordax_ende": {
+        "type": "enum",
+        "values": [
+          "ncr",
+          "verbannt",
+          "geflohen",
+          "tot"
+        ],
+        "desc": "Was aus Mordax wird"
+      },
+      "haskel_verwundet": {
+        "type": "bool",
+        "desc": "Haskel ist schwer verwundet"
+      },
+      "beweis_original": {
+        "type": "bool",
+        "desc": "Tess hat den Befehl des Gouverneurs"
+      },
+      "kopie": {
+        "type": "bool",
+        "desc": "Eine Abschrift des Befehls ist in Sicherheit"
+      },
+      "beweis_vernichtet": {
+        "type": "bool",
+        "desc": "Merkzeichen: Venns Angebot angenommen, Beweis verbrannt"
+      },
+      "venn_aussage": {
+        "type": "bool",
+        "desc": "Venn sagt gegen Pryce aus"
+      },
+      "brandt_frei": {
+        "type": "bool",
+        "desc": "Brandt ist vor dem Finale frei"
+      },
+      "begleiter": {
+        "type": "enum",
+        "values": [
+          "allein",
+          "brandt",
+          "haskel",
+          "venn"
+        ],
+        "desc": "Wer Tess in den Schacht begleitet"
+      },
+      "ende": {
+        "type": "enum",
+        "values": [
+          "west",
+          "hemlock",
+          "ost"
+        ],
+        "desc": "Gewählter Hebel"
+      }
+    }
+  },
+  "rules": {
+    "conditions": "Eine Bedingung ist {var, op, value} oder {var, op, ref} (Vergleich zweier Variablen), kombinierbar mit {all:[...]}, {any:[...]}, {not:{...}}. op ist ==, !=, >=, <=, > oder <. Nicht gesetzte Flags gelten als null.",
+    "effects": "Ein Effekt ist {op:'add'|'set', var, value} mit optionalem if. trust-Werte werden auf min/max begrenzt.",
+    "haltung": "Hat eine Antwort eine haltung, zählt die Engine haltung.<name> um 1 hoch.",
+    "text": "text ist eine Liste von Absätzen. Ein Absatz ist ein String oder {if, text} und wird nur gezeigt, wenn die Bedingung stimmt.",
+    "choices": "Antworten mit if, die nicht erfüllt sind, werden ausgegraut mit locked_hint angezeigt (falls vorhanden), sonst ausgeblendet.",
+    "feedback": "Nach einer Wahl zeigt die Engine feedback und alle Vertrauensänderungen (z. B. „Genossenschaft +2“) als sofortige Konsequenz.",
+    "endings": "Szenen mit ending zeigen ihren Text und danach alle epilogue_cards, deren if stimmt, in Listenreihenfolge."
+  },
+  "scenes": {
+    "a1_prolog": {
+      "id": "a1_prolog",
+      "act": 1,
+      "day": 1,
+      "location": "Mast 247, Abschnitt 7",
+      "title": "Das Summen hört auf",
+      "theme": "nacht",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Dreißig Meter über der Wüste hängt Tess im Klettergürtel und wechselt einen Isolator. Unten frisst Ohm an einem Kreosotbusch. Sie summt das Lied ihrer Mutter, dessen Text sie vergessen hat.",
+        "Dann verstummt das Summen der Leitung. Die roten Warnlampen gehen aus, eine nach der anderen, bis zum Horizont. Ihre Hand findet das Prüfgerät und zittert. Es wird dunkel.",
+        "Sie seilt sich ab. Zwei Spannfelder weiter liegt das Leiterseil im Staub: sauber durchtrennt, kein Funkenschlag, keine Schmelzspur. Am Fuß des Mastes sind drei kleine Punkte in den Stahl geritzt. Das Zeichen der Kupfernadeln. Ihr Zeichen. Auf dieser Seite des Flusses kennt es niemand außer ihr.",
+        "Sie wischt mit dem Handschuh darüber, bis nur noch Kratzer bleiben. Das Funkgerät knackt: „Abschnitt sieben, Bericht!“"
+      ],
+      "choices": [
+        {
+          "id": "melden",
+          "text": "„Sabotage bei 247. Sauberer Schnitt. Schickt einen Trupp.“",
+          "next": "a1_hemlock",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "flags.funk",
+              "value": "meldung"
+            }
+          ],
+          "feedback": "Fort Ostrander hat deine Meldung. Knapp und korrekt, wie früher."
+        },
+        {
+          "id": "flicken",
+          "text": "Erst flicken, dann reden. Sie klemmt eine Notbrücke ans Seil, bis die Lampen wieder flackern.",
+          "next": "a1_hemlock",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "flags.funk",
+              "value": "notbruecke"
+            }
+          ],
+          "feedback": "Abschnitt sieben hat wieder Strom. Im Schatten von Hemlock hat das jemand bemerkt."
+        },
+        {
+          "id": "schweigen",
+          "text": "Sie antwortet nicht. Sie starrt auf die Kratzer und summt weiter.",
+          "next": "a1_hemlock",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.funk",
+              "value": "stille"
+            }
+          ],
+          "feedback": "Funkstille wird gemeldet. Aber das Lied hat plötzlich wieder einen Anfang."
+        }
+      ]
+    },
+    "a1_hemlock": {
+      "id": "a1_hemlock",
+      "act": 1,
+      "day": 1,
+      "location": "Hemlock, der Schatten",
+      "title": "Ankunft in Hemlock",
+      "theme": "schatten",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Hemlock liegt um das alte Umspannwerk wie ein Hund um einen Knochen. Im Hof brummen die Transformatoren hinter Stacheldraht. Im Hellen Viertel läuft Radiomusik aus Kalifornien, Ventilatoren drehen sich hinter sauberen Fenstern.",
+        "Der Rest ist der Schatten: Feuertonnen, Kerzen in Flaschen, Lampenöl und Brahminmist. Hier wohnt Tess.",
+        {
+          "if": {
+            "var": "flags.funk",
+            "op": "==",
+            "value": "notbruecke"
+          },
+          "text": "Ein paar Kinder rufen ihr „Funke!“ hinterher. Sie haben gesehen, wie das Licht an der Leitung zurückkam."
+        },
+        "An der Wasserpumpe steht Marta, eine Witwe aus ihrer Straße, und zerrt am Schwengel. Die elektrische Pumpe ist tot, die Steuermarke abgelaufen. „Drei Brennstunden, Funke. Mehr brauch ich nicht für die Woche.“",
+        "In Tess' Tasche klimpern genau drei Blechmarken."
+      ],
+      "choices": [
+        {
+          "id": "marken",
+          "text": "Sie drückt Marta die drei Marken in die Hand und geht weiter, bevor sie danke sagen kann.",
+          "next": "a1_auftrag",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "flags.marken_witwe",
+              "value": true
+            }
+          ],
+          "feedback": "Marta wird das nicht vergessen. Der Schatten auch nicht."
+        },
+        {
+          "id": "abzweig",
+          "text": "Sie klemmt die Pumpe heimlich an die Leitung, wie schon so oft. Niemand muss davon wissen.",
+          "next": "a1_auftrag",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.abzweig",
+              "value": true
+            }
+          ],
+          "feedback": "Die Pumpe läuft. Wenn das jemand meldet, ist dein Job weg."
+        },
+        {
+          "id": "weiter",
+          "text": "„Ich hab keinen Auftrag für Pumpen, Marta.“",
+          "next": "a1_auftrag",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -1
+            }
+          ],
+          "feedback": "Marta sieht dir nach. Im Schatten spricht sich so etwas schnell herum."
+        }
+      ]
+    },
+    "a1_auftrag": {
+      "id": "a1_auftrag",
+      "act": 1,
+      "day": 1,
+      "location": "Der Hof, Hemlock",
+      "title": "Der Auftrag",
+      "theme": "hell",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Im Hof wartet Captain Elias Venn. Ihr alter Leutnant vom Damm. Grauer als vor drei Jahren, das Gesicht wie ein Stück Leder, das man zu oft in die Sonne gelegt hat.",
+        "„Fünf Tage, Calder. Am Wahltag kommt Gouverneur Pryce nach Hemlock. Bis dahin hab ich einen Saboteur, oder er bringt das Kriegsrecht mit.“",
+        {
+          "if": {
+            "var": "flags.funk",
+            "op": "==",
+            "value": "meldung"
+          },
+          "text": "„Dein Funkspruch war gut. Knapp. Wie früher.“"
+        },
+        {
+          "if": {
+            "var": "flags.funk",
+            "op": "==",
+            "value": "stille"
+          },
+          "text": "„Und das nächste Mal antwortest du, wenn das Fort dich ruft.“"
+        },
+        {
+          "if": {
+            "var": "flags.abzweig",
+            "op": "==",
+            "value": true
+          },
+          "text": "Er senkt die Stimme. „Im Schatten läuft eine Pumpe ohne Steuermarke. Ich hab sie nicht gesehen. Noch nicht.“"
+        },
+        "Dann sieht er sie an, so wie damals im Schacht, kurz bevor er den Befehl gab. „Was hast du bei 247 gefunden?“"
+      ],
+      "choices": [
+        {
+          "id": "zeigen",
+          "text": "Sie zieht den Handschuh aus und zeigt ihm die Kratzer im Lack. „Ein Zeichen vom Ostufer. Ein Stammeszeichen.“",
+          "next": "a1_spule",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 2
+            },
+            {
+              "op": "set",
+              "var": "flags.zeichen",
+              "value": "gezeigt"
+            }
+          ],
+          "feedback": "Venn notiert: Ostufer. Ab morgen beobachtet die NCR den Fluss."
+        },
+        {
+          "id": "luegen",
+          "text": "„Nur ein sauberer Schnitt. Profiarbeit. Sonst nichts.“",
+          "next": "a1_spule",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.zeichen",
+              "value": "verschwiegen"
+            }
+          ],
+          "feedback": "Du hast für jemanden gelogen, den du seit achtzehn Jahren nicht gesehen hast."
+        }
+      ]
+    },
+    "a1_spule": {
+      "id": "a1_spule",
+      "act": 1,
+      "day": 1,
+      "location": "Die Spule, Hemlock",
+      "title": "Die Spule",
+      "theme": "schatten",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Die Spule ist eine Bar im ausgehöhlten Gehäuse eines Transformators. An den Wänden glänzen noch die Kupferwicklungen. An der Tür ist mit Kreide eine Glühbirne mit einer Hand darin gemalt.",
+        "Hollis Brandt steht hinter der Theke. Er schenkt mit seinen verbrannten Händen Kaktustee ein, ohne hinzusehen. „Drei Jahre gehst du mir aus dem Weg, und dann kommst du mit einer NCR-Marke in meine Bar.“",
+        "Am Ende der Theke sitzt Kiko, neunzehn, und lacht ohne Freude. „Die Brennerin ist da.“",
+        "Brandt beugt sich vor. „Die NCR sucht einen Schuldigen, und wir sind praktisch. Unsere Abzweigungen halten den Schatten am Leben, Tess. Lass sie aus deinem Bericht raus.“"
+      ],
+      "choices": [
+        {
+          "id": "bericht",
+          "text": "„Ich schreib, was ich finde. Mehr nicht.“",
+          "next": "a1_kabelmarkt",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -1
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            }
+          ],
+          "feedback": "Brandt nickt langsam. „Wie früher. Befehl ist Befehl.“"
+        },
+        {
+          "id": "versprechen",
+          "text": "„Gut. Eure Abzweigungen stehen nicht im Bericht.“",
+          "next": "a1_kabelmarkt",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 2
+            },
+            {
+              "op": "set",
+              "var": "flags.brandt_versprechen",
+              "value": true
+            }
+          ],
+          "feedback": "Ein Versprechen an Brandt wiegt schwer. Er wird sich daran erinnern."
+        },
+        {
+          "id": "warum",
+          "text": "„Warum hast du damals die Armee verlassen, Brandt?“",
+          "next": "a1_kabelmarkt",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "flags.brandt_gespraech",
+              "value": true
+            }
+          ],
+          "feedback": "„Weil ich gesehen hab, wohin der Strom fließt. Und weil ich dich nicht noch mal an einem Hebel sehen wollte.“"
+        }
+      ]
+    },
+    "a1_kabelmarkt": {
+      "id": "a1_kabelmarkt",
+      "act": 1,
+      "day": 1,
+      "location": "Der Kabelmarkt, Hemlock",
+      "title": "Die Händlerin vom Ostufer",
+      "theme": "markt",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "In der alten Lagerhalle handeln sie mit Kupfer, Batterien, Glühbirnen und Gerüchten. An einem Stand mit gewickeltem Draht sitzt eine Frau mit einem Rest von Asche über den Augen, nachlässig weggewischt. Livia.",
+        "Sie sieht nicht auf Tess' Gesicht, sondern auf die Lederschiene am linken Handgelenk. „Drei Punkte darunter, nicht wahr? Ich hab dieselben schon gesehen. An einem anderen Handgelenk.“",
+        {
+          "if": {
+            "var": "flags.zeichen",
+            "op": "==",
+            "value": "gezeigt"
+          },
+          "text": "Ihre Stimme wird kalt. „Seit heute Mittag stehen NCR-Posten am Fluss. Weißt du zufällig, warum?“"
+        },
+        "„Jemand drüben will mit dir reden. Komm über den Fluss. Und bring mir einen Passierschein aus dem Hof, damit ich nicht jedes Mal Schmiergeld zahle.“"
+      ],
+      "choices": [
+        {
+          "id": "zusagen",
+          "text": "Sie lässt einen Passierschein im Hof mitgehen und legt ihn auf den Draht. „Ich komme.“",
+          "next": "a1_feuer",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 2
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.livia_bote",
+              "value": true
+            }
+          ],
+          "feedback": "Livia wird dich am Fluss erwarten. Im Hof fehlt jetzt ein Formular."
+        },
+        {
+          "id": "ablehnen",
+          "text": "„Ich verhandle nicht mit der Legion.“",
+          "next": "a1_feuer",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": -1
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            }
+          ],
+          "feedback": "„Die Legion gibt es nicht mehr“, sagt Livia. „Nur Leute wie mich.“"
+        },
+        {
+          "id": "reparieren",
+          "text": "Sie nimmt Livias kaputten Funkempfänger, lötet ihn schweigend und hört dabei zu.",
+          "next": "a1_feuer",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            }
+          ],
+          "feedback": "Beim Gehen summt Livia leise. Es ist dein Lied."
+        }
+      ]
+    },
+    "a1_feuer": {
+      "id": "a1_feuer",
+      "act": 1,
+      "day": 1,
+      "location": "Das Helle Viertel, Hemlock",
+      "title": "Der Transformator brennt",
+      "theme": "feuer",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "In der Nacht reißt ein Knall Tess aus dem Halbschlaf. Über dem Hellen Viertel steht eine Feuersäule. Ein Transformator brennt, das Öl läuft brennend über die Straße.",
+        "Soldaten zerren einen Jungen aus der Menge, Tomas, vierzehn, aus dem Schatten. „Genossenschaft!“, brüllt einer. „Die Ratten aus der Spule!“",
+        "Tess riecht kein Ozon. Kein verschmortes Gummi. Sie riecht Sprengstoff, und zwar guten. Das war nicht ihr Bruder. Haskel schneidet. Das hier hat jemand gesprengt.",
+        "Zum ersten Mal seit dem Damm fängt sie an, selbst zu fragen, statt auf einen Befehl zu warten."
+      ],
+      "choices": [
+        {
+          "id": "eingreifen",
+          "text": "Sie stellt sich vor Tomas. „Der Junge war bei mir. Die ganze Nacht.“",
+          "next": "a2_karte",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 2
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.feuer",
+              "value": "eingegriffen"
+            }
+          ],
+          "feedback": "Tomas ist frei. Ein Soldat merkt sich dein Gesicht."
+        },
+        {
+          "id": "untersuchen",
+          "text": "Sie kriecht in die rauchenden Trümmer und sucht nach dem Zünder, solange es noch qualmt.",
+          "next": "a2_karte",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.feuer",
+              "value": "untersucht"
+            },
+            {
+              "op": "set",
+              "var": "flags.zuender_fund",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "beweis",
+              "value": 1
+            }
+          ],
+          "feedback": "Ein Zünder aus Armeebeständen, die Seriennummer angekratzt, aber lesbar. Tomas sitzt in einer Zelle."
+        },
+        {
+          "id": "loeschen",
+          "text": "Sie organisiert eine Löschkette, bevor das Feuer aufs nächste Haus springt.",
+          "next": "a2_karte",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "flags.feuer",
+              "value": "geloescht"
+            }
+          ],
+          "feedback": "Das Helle Viertel ist gerettet. Tomas sitzt in einer Zelle."
+        }
+      ]
+    },
+    "a2_karte": {
+      "id": "a2_karte",
+      "act": 2,
+      "day": null,
+      "location": "Karte der Drahtlande",
+      "title": "Die Drahtlande",
+      "theme": "karte",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        {
+          "if": {
+            "var": "spuren",
+            "op": "==",
+            "value": 0
+          },
+          "text": "Tag 2. Noch drei Tage bis zur Wahl. Tess breitet die Streckenkarte auf der Werkbank aus. Drei Orte, drei Fragen."
+        },
+        {
+          "if": {
+            "var": "spuren",
+            "op": "==",
+            "value": 1
+          },
+          "text": "Tag 3. Noch zwei Tage. Auf der Karte ist ein Ort durchgestrichen, die Fragen sind mehr geworden."
+        },
+        {
+          "if": {
+            "var": "spuren",
+            "op": "==",
+            "value": 2
+          },
+          "text": "Tag 4. Morgen ist Wahltag. Eine Spur bleibt."
+        },
+        {
+          "if": {
+            "var": "spuren",
+            "op": "==",
+            "value": 3
+          },
+          "text": "Der Vorabend der Wahl. Tess hat alle drei Seiten gesehen, die helle und die dunkle. Die Leitung summt. Noch."
+        },
+        {
+          "if": {
+            "var": "spuren",
+            "op": "<",
+            "value": 3
+          },
+          "text": "Fort Ostrander bei Mast 12, wo die NCR sitzt. Die Spule in Hemlock, wo die Genossenschaft ihre Abzweigungen versteckt. Und die Schlackenhalde am Ostufer, wo jemand ihr Zeichen kennt."
+        }
+      ],
+      "choices": [
+        {
+          "id": "ncr",
+          "text": "Nach Fort Ostrander (Mast 1–40): mit Venn auf Streckenkontrolle",
+          "next": "ncr_1",
+          "if": {
+            "not": {
+              "var": "spur.ncr",
+              "op": "==",
+              "value": true
+            }
+          },
+          "effects": []
+        },
+        {
+          "id": "gen",
+          "text": "In die Spule (Mast 190): mit Brandt ans heimliche Netz",
+          "next": "gen_1",
+          "if": {
+            "not": {
+              "var": "spur.gen",
+              "op": "==",
+              "value": true
+            }
+          },
+          "effects": []
+        },
+        {
+          "id": "asche",
+          "text": "Über den Colorado zur Schlackenhalde",
+          "next": "asche_1",
+          "if": {
+            "not": {
+              "var": "spur.asche",
+              "op": "==",
+              "value": true
+            }
+          },
+          "effects": []
+        },
+        {
+          "id": "weiter",
+          "text": "Die Nacht vor der Wahl",
+          "next": "h_dunkelheit",
+          "if": {
+            "var": "spuren",
+            "op": "==",
+            "value": 3
+          },
+          "effects": []
+        }
+      ]
+    },
+    "ncr_1": {
+      "id": "ncr_1",
+      "act": 2,
+      "day": null,
+      "location": "Eldorado-Senke, Mast 60–180",
+      "title": "Streckenkontrolle",
+      "theme": "hell",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Der Lastwagen der Leitungssicherung rumpelt über den Salzsee. Die Masten stehen wie Skelette im weißen Staub. Venn fährt selbst, obwohl er einen Fahrer hätte.",
+        "Lange sagt er nichts. Dann, ohne den Blick von der Piste zu nehmen: „Ich hab den Befehl gegeben, Calder. Im Schacht. Nicht du.“",
+        "Das Funkgerät auf dem Armaturenbrett rauscht seit Tagen auf einer Frequenz, die nicht im Dienstplan steht."
+      ],
+      "choices": [
+        {
+          "id": "gleich",
+          "text": "„Du hast ihn gegeben. Ich hab ihn ausgeführt. Das macht uns gleich.“",
+          "next": "ncr_2",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "flags.venn_offen",
+              "value": true
+            }
+          ],
+          "feedback": "Venn nickt. Zum ersten Mal seit drei Jahren hat jemand mit ihm darüber geredet."
+        },
+        {
+          "id": "auftrag",
+          "text": "„Lass den Damm. Wir haben einen Auftrag.“",
+          "next": "ncr_2",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            }
+          ],
+          "feedback": "Venn ist erleichtert. Und ein bisschen enttäuscht."
+        },
+        {
+          "id": "funk",
+          "text": "Sie schweigt und schraubt am rauschenden Funkgerät, bis eine Stimme durchkommt.",
+          "next": "ncr_2",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.funk_erdung",
+              "value": true
+            }
+          ],
+          "feedback": "Eine Stimme sagt nur zwei Worte: „Erdung bestätigt.“ Venn schaltet ab."
+        }
+      ]
+    },
+    "ncr_2": {
+      "id": "ncr_2",
+      "act": 2,
+      "day": null,
+      "location": "Fort Ostrander, Mast 12",
+      "title": "Das Depot",
+      "theme": "hell",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Im Fort braucht Tess Ersatzisolatoren. Der Quartiermeister schickt sie ins hintere Depot, hinter einen zweiten Stacheldraht.",
+        "Zwischen den Isolatorkisten stehen andere Kisten. Militärischer Sprengstoff, frisch gestempelt: OP. ERDUNG – SICHERUNGSTRUPP VENN.",
+        "Auf einem Klemmbrett hängt eine Liste mit Mastnummern. „247“ ist mit fremder Hand durchgestrichen und mit einem Fragezeichen versehen. Darunter: „Transformator Hemlock“, abgehakt. Und als letzter Punkt: „Hof Hemlock, Vorabend der Wahl“.",
+        {
+          "if": {
+            "var": "flags.zuender_fund",
+            "op": "==",
+            "value": true
+          },
+          "text": "Die Seriennummern auf den Kisten passen zu dem Zünder in deiner Tasche."
+        },
+        {
+          "if": {
+            "var": "flags.funk_erdung",
+            "op": "==",
+            "value": true
+          },
+          "text": "Erdung. Das Wort aus dem Funkgerät."
+        }
+      ],
+      "choices": [
+        {
+          "id": "einstecken",
+          "text": "Sie reißt die Liste vom Klemmbrett und steckt sie unter die Uniform.",
+          "next": "ncr_3",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.erdung_papier",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "beweis",
+              "value": 1
+            }
+          ],
+          "feedback": "Wenn das jemand merkt, steht dein Name als Nächstes auf einer Liste."
+        },
+        {
+          "id": "fragen",
+          "text": "Sie geht mit dem Klemmbrett direkt zu Venn. „Was ist Operation Erdung?“",
+          "next": "ncr_3",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.venn_gefragt",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            }
+          ],
+          "feedback": "Venn lügt schlecht. Er weiß jetzt, dass du es weißt."
+        },
+        {
+          "id": "wegsehen",
+          "text": "Sie nimmt die Isolatoren und geht. „Das hab ich nicht gesehen.“",
+          "next": "ncr_3",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "flags.weggesehen",
+              "value": true
+            }
+          ],
+          "feedback": "Wieder ein Befehl, den du lieber nicht gehört hast."
+        }
+      ]
+    },
+    "ncr_3": {
+      "id": "ncr_3",
+      "act": 2,
+      "day": null,
+      "location": "Offizierskantine, Fort Ostrander",
+      "title": "Venns Angebot",
+      "theme": "nacht",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Nachts sitzt Venn allein in der Kantine, vor sich eine Flasche, die schon halb leer ist. Er schiebt Tess ein Glas hin.",
+        {
+          "if": {
+            "var": "flags.zeichen",
+            "op": "==",
+            "value": "verschwiegen"
+          },
+          "text": "„Ich hab die Kratzer an 247 gesehen, Calder. Jemand hat da was weggewischt. Ich frag nicht, wer.“"
+        },
+        {
+          "if": {
+            "any": [
+              {
+                "var": "flags.erdung_papier",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "flags.venn_gefragt",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          "text": "„Du hast die Kisten gesehen.“ Es ist keine Frage. Seine Hand zittert, als er nachschenkt."
+        },
+        "„Der Gouverneur bietet dir eine Beförderung an. Ein Zimmer im Hellen Viertel, mit Licht, das nie ausgeht. Dafür will er zwei Dinge: die Karte von Brandts Abzweigungen. Und die Namen der Leute am Ostufer.“"
+      ],
+      "choices": [
+        {
+          "id": "verraten",
+          "text": "Sie zeichnet Brandts Abzweigungen auf eine Serviette.",
+          "next": "a2_karte",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.brandt_verraten",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 2
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -3
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -1,
+              "if": {
+                "var": "flags.brandt_versprechen",
+                "op": "==",
+                "value": true
+              }
+            },
+            {
+              "op": "set",
+              "var": "spur.ncr",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Morgen früh rücken Soldaten in den Schatten aus. Brandt wird wissen, von wem die Karte stammt."
+        },
+        {
+          "id": "ablehnen",
+          "text": "„Ich bin Leitungsläuferin, Venn. Keine Spitzelin.“",
+          "next": "a2_karte",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "spur.ncr",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Venn lächelt fast. „Das hab ich gehofft. Und gefürchtet.“"
+        },
+        {
+          "id": "bruch",
+          "text": "„Du hasst das hier genauso wie ich. Sag mir, wer Erdung befohlen hat.“",
+          "next": "a2_karte",
+          "haltung": "ostufer",
+          "if": {
+            "any": [
+              {
+                "var": "flags.erdung_papier",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "flags.venn_gefragt",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "flags.venn_offen",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          "locked_hint": "Nur möglich, wenn Tess von Operation Erdung weiß oder offen mit Venn über den Damm geredet hat.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.venn_zweifel",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "beweis",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "spur.ncr",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Venn nennt keinen Namen. Aber sein Blick geht zum Funkgerät mit dem Siegel des Gouverneurs."
+        }
+      ]
+    },
+    "gen_1": {
+      "id": "gen_1",
+      "act": 2,
+      "day": null,
+      "location": "Kabelkanäle unter dem Schatten",
+      "title": "Das heimliche Netz",
+      "theme": "schatten",
+      "audio": "summen",
+      "on_enter": [
+        {
+          "op": "add",
+          "var": "trust.gen",
+          "value": 1,
+          "if": {
+            "var": "flags.marken_witwe",
+            "op": "==",
+            "value": true
+          }
+        }
+      ],
+      "text": [
+        "Nachts kriechen Tess und Brandt durch die Kabelkanäle unter dem Schatten. Überall zweigen dünne Drähte ab, zu Pumpen, Kühlkisten, einer Krankenstation mit drei Betten.",
+        {
+          "if": {
+            "var": "flags.brandt_verraten",
+            "op": "==",
+            "value": true
+          },
+          "text": "Die Hälfte der Abzweigungen ist durchgeschnitten, an jeder hängt ein NCR-Siegel. Brandt sagt kein Wort darüber. Er muss nicht."
+        },
+        {
+          "if": {
+            "var": "flags.marken_witwe",
+            "op": "==",
+            "value": true
+          },
+          "text": "Über ihnen ruft Marta aus dem Fenster allen zu, dass die Funke ihr die Brennstunden geschenkt hat. Ein paar Leute bringen Tee in den Kanal."
+        },
+        "Brandts verbrannte Hände schaffen die feinen Lötstellen nicht mehr. Ein Kabel liegt blank, keine Handbreit neben einer Wasserleitung."
+      ],
+      "choices": [
+        {
+          "id": "sicherung",
+          "text": "Sie baut eine richtige Sicherung ein, damit kein Kind mehr einen Schlag bekommt wie sie mit fünfzehn.",
+          "next": "gen_2",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            }
+          ],
+          "feedback": "Brandt sieht ihr lange zu. „Du hast meine Hände. Die von früher.“"
+        },
+        {
+          "id": "warnen",
+          "text": "„Das hier gefährdet die ganze Leitung, Brandt. Irgendwann brennt der Schatten ab.“",
+          "next": "gen_2",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -1
+            }
+          ],
+          "feedback": "„Und ohne das hier verdurstet er“, sagt Brandt. Beides stimmt."
+        },
+        {
+          "id": "erinnern",
+          "text": "„Weißt du noch, wie du mich vom Mast geholt hast?“",
+          "next": "gen_2",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            }
+          ],
+          "feedback": "Brandt lacht zum ersten Mal. „Du hast geraucht wie ein Brahminsteak.“"
+        }
+      ]
+    },
+    "gen_2": {
+      "id": "gen_2",
+      "act": 2,
+      "day": null,
+      "location": "Keller unter der Spule",
+      "title": "Kikos Keller",
+      "theme": "schatten",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        {
+          "if": {
+            "var": "flags.feuer",
+            "op": "==",
+            "value": "eingegriffen"
+          },
+          "text": "Kiko wartet am Ausgang des Kanals. „Tomas ist mein kleiner Bruder. Du hast ihn rausgeholt. Deshalb zeig ich dir das hier.“"
+        },
+        {
+          "if": {
+            "not": {
+              "var": "flags.feuer",
+              "op": "==",
+              "value": "eingegriffen"
+            }
+          },
+          "text": "Kiko wartet am Ausgang des Kanals. „Brandt sagt, man kann dir trauen. Ich nicht. Aber du sollst sehen, was echte Arbeit ist.“"
+        },
+        "Im Keller unter der Spule liegen Stangen Bergbau-Dynamit, ein Zünder, eine Karte. Ein Kreuz bei Grenzposten Vierzehn, wo der Strom die Mojave verlässt.",
+        "„Morgen Nacht“, sagt Kiko. „Wenn Kalifornien nichts kriegt, kriegen wir alles.“ Brandt weiß nichts davon."
+      ],
+      "choices": [
+        {
+          "id": "warnen",
+          "text": "„Am Grenzposten arbeiten Flicker, Kiko. Du sprengst Leute, nicht Masten.“",
+          "next": "gen_3",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.kiko_gewarnt",
+              "value": true
+            }
+          ],
+          "feedback": "Kiko zögert eine Sekunde zu lang. Er hat dich gehört."
+        },
+        {
+          "id": "sabotieren",
+          "text": "Sie lenkt ihn ab und biegt einen Kontakt im Zünder um. Niemand wird es merken.",
+          "next": "gen_3",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.zuender_sabotiert",
+              "value": true
+            }
+          ],
+          "feedback": "Der Zünder ist tot. Kiko weiß es nur noch nicht."
+        },
+        {
+          "id": "plan",
+          "text": "„Zeig mir den Plan. Ich kenne die Strecke besser als du.“",
+          "next": "gen_3",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.kiko_plan",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            }
+          ],
+          "feedback": "Kiko zeigt dir alles: Zeit, Ort, Weg. Jetzt weißt du, wo du ihn findest."
+        }
+      ]
+    },
+    "gen_3": {
+      "id": "gen_3",
+      "act": 2,
+      "day": null,
+      "location": "Ausgang des Schattens",
+      "title": "Kikos Nacht",
+      "theme": "nacht",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Kurz nach Mitternacht schleicht Kiko mit einem Rucksack aus der Spule. Brandt schläft über der Theke.",
+        "Tess steht im Dunkeln an der Feuertonne. Er sieht sie und bleibt stehen. „Und, Brennerin? Läufst du jetzt zu Venn?“"
+      ],
+      "choices": [
+        {
+          "id": "reden",
+          "text": "Sie redet mit ihm, bis er den Rucksack abstellt.",
+          "next": "a2_karte",
+          "haltung": "ostufer",
+          "if": {
+            "any": [
+              {
+                "var": "flags.feuer",
+                "op": "==",
+                "value": "eingegriffen"
+              },
+              {
+                "var": "trust.gen",
+                "op": ">=",
+                "value": 6
+              },
+              {
+                "var": "flags.kiko_gewarnt",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          "locked_hint": "Nur möglich, wenn Kiko Tess vertraut: Tomas gerettet, Kiko gewarnt oder die Genossenschaft vertraut ihr.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.kiko",
+              "value": "gestoppt"
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "spur.gen",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Kiko setzt sich auf den Rucksack und weint vor Wut. Aber er bleibt."
+        },
+        {
+          "id": "gewalt",
+          "text": "Sie zieht den Schockstab. Ein kurzer Funke, und Kiko liegt im Staub.",
+          "next": "a2_karte",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.kiko",
+              "value": "gestoppt"
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "spur.gen",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Kiko wird dir das nie verzeihen. Aber er lebt, und der Grenzposten auch."
+        },
+        {
+          "id": "decken",
+          "text": "Sie dreht sich weg. „Ich hab niemanden gesehen.“",
+          "next": "a2_karte",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.kiko",
+              "value": "gedeckt"
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "spur.gen",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Irgendwo zwischen hier und Grenzposten Vierzehn ist jetzt ein Rucksack unterwegs."
+        },
+        {
+          "id": "melden",
+          "text": "Sie greift zum Funkgerät. „Venn. Grenzposten Vierzehn. Morgen Nacht.“",
+          "next": "a2_karte",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.kiko",
+              "value": "gemeldet"
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 2
+            },
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": -2
+            },
+            {
+              "op": "set",
+              "var": "spur.gen",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Zwei Stunden später holen Soldaten Kiko aus dem Schatten. Alle haben gesehen, wer am Funkgerät stand."
+        }
+      ]
+    },
+    "asche_1": {
+      "id": "asche_1",
+      "act": 2,
+      "day": null,
+      "location": "Am Colorado",
+      "title": "Über den Fluss",
+      "theme": "ostufer",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Der Colorado ist hier braun und schnell. Auf der anderen Seite ragen schwarze Schlackenberge in den Morgen.",
+        {
+          "if": {
+            "var": "flags.zeichen",
+            "op": "==",
+            "value": "gezeigt"
+          },
+          "text": "Am Ufer stehen NCR-Posten mit Ferngläsern. Wegen dir."
+        },
+        {
+          "if": {
+            "var": "flags.livia_bote",
+            "op": "==",
+            "value": true
+          },
+          "text": "Livia wartet mit einem flachen Boot im Schilf. Sie winkt mit dem Passierschein."
+        },
+        {
+          "if": {
+            "not": {
+              "var": "flags.livia_bote",
+              "op": "==",
+              "value": true
+            }
+          },
+          "text": "Niemand wartet auf sie. Ein Fährmann will zwei Brennstunden. Sie hat keine mehr."
+        }
+      ],
+      "choices": [
+        {
+          "id": "boot",
+          "text": "In Livias Boot steigen.",
+          "next": "asche_2",
+          "haltung": "ostufer",
+          "if": {
+            "var": "flags.livia_bote",
+            "op": "==",
+            "value": true
+          },
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            }
+          ],
+          "feedback": "Livia rudert und erzählt von der Schlackenhalde: wer arbeitet, isst. Wer nicht arbeitet, auch."
+        },
+        {
+          "id": "furt",
+          "text": "Mit Ohm durch die alte Furt, Werkzeug über dem Kopf.",
+          "next": "asche_2",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.furt",
+              "value": true
+            }
+          ],
+          "feedback": "Ohm protestiert lautstark. Ihr kommt nass, aber vollständig an."
+        },
+        {
+          "id": "dienstmarke",
+          "text": "Den Posten die Dienstmarke zeigen: „Streckenkontrolle.“",
+          "next": "asche_2",
+          "haltung": "soldatin",
+          "if": {
+            "var": "flags.zeichen",
+            "op": "==",
+            "value": "gezeigt"
+          },
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.posten_wissen",
+              "value": true
+            }
+          ],
+          "feedback": "Die Posten lassen dich durch. Und funken Venn, dass du übergesetzt hast."
+        }
+      ]
+    },
+    "asche_2": {
+      "id": "asche_2",
+      "act": 2,
+      "day": null,
+      "location": "Die Schlackenhalde, Ostufer",
+      "title": "Haskel",
+      "theme": "ostufer",
+      "audio": "summen",
+      "on_enter": [
+        {
+          "op": "add",
+          "var": "trust.asche",
+          "value": -1,
+          "if": {
+            "var": "flags.zeichen",
+            "op": "==",
+            "value": "gezeigt"
+          }
+        }
+      ],
+      "text": [
+        "Die Schlackenhalde ist eine alte Kupfermine. Kein Strom, nur Feuer. Kinder tragen Wasser, ehemalige Legionäre graben Gemüsebeete in schwarze Erde.",
+        "Am größten Feuer steht ein Mann mit Narben über den Armen. Am Handgelenk drei Kupferpunkte. Haskel. Die Leute nennen ihn Varro.",
+        {
+          "if": {
+            "var": "flags.zeichen",
+            "op": "==",
+            "value": "gezeigt"
+          },
+          "text": "„Du hast ihnen das Zeichen gezeigt“, sagt er statt einer Begrüßung. „Seit gestern stehen Posten am Fluss.“"
+        },
+        "„Mast 247 war ich. Ich hab nichts zerstört. Ich hab dich gerufen.“ Er macht eine Pause. „Am Damm, im Schacht. Ich hab dich erkannt. Deshalb lebst du.“",
+        "Dann sagt er ihren Namen. Den echten. „Teshka.“"
+      ],
+      "choices": [
+        {
+          "id": "wut",
+          "text": "„Ihr seid in den Schacht gekommen. Wegen euch hab ich den Hebel umgelegt.“",
+          "next": "asche_3",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            }
+          ],
+          "feedback": "Haskel senkt den Kopf. „Ich weiß. Ich trag das auch.“ Ehrlichkeit zählt hier mehr als Höflichkeit."
+        },
+        {
+          "id": "umarmen",
+          "text": "Nach achtzehn Jahren nimmt sie ihren Bruder in den Arm.",
+          "next": "asche_3",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 2
+            },
+            {
+              "op": "set",
+              "var": "flags.name_teshka",
+              "value": true
+            }
+          ],
+          "feedback": "Er riecht nach Rauch. Und ein bisschen nach dem Förderturm, auf dem ihr Gewitter gezählt habt."
+        },
+        {
+          "id": "sachlich",
+          "text": "„Ich bin im Auftrag der NCR hier. Was will die Asche?“",
+          "next": "asche_3",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.asche_forderung",
+              "value": true
+            }
+          ],
+          "feedback": "Haskel antwortet sachlich: Anteil an Strom und Wasser, Anerkennung als Volk. Verhandeln, nicht kämpfen."
+        }
+      ]
+    },
+    "asche_3": {
+      "id": "asche_3",
+      "act": 2,
+      "day": null,
+      "location": "Die Feuer der Schlackenhalde",
+      "title": "Mordax",
+      "theme": "ostufer",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "In der Nacht hört Tess Stimmen hinter den Schlackenbergen. Mordax, Haskels Stellvertreter, spricht zu zwanzig Männern. Sie haben die Asche über den Augen frisch aufgetragen.",
+        "„Wenn die Leitung dunkel wird, gehen wir über den Fluss. Die Grenzsiedlungen zuerst. Wenn die NCR uns Feinde nennt, sollen sie Feinde kriegen.“",
+        "Mordax dreht sich um. Er hat sie gesehen."
+      ],
+      "choices": [
+        {
+          "id": "verraten",
+          "text": "Sie geht direkt zu Haskel und erzählt ihm alles.",
+          "next": "a2_karte",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax",
+              "value": "verraten"
+            },
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "spur.asche",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Haskel lässt Mordax' Männer entwaffnen. Mordax entkommt mit einer Handvoll in die Nacht."
+        },
+        {
+          "id": "schweigen",
+          "text": "„Nicht mein Fluss. Nicht mein Problem.“ Sie legt sich schlafen.",
+          "next": "a2_karte",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax",
+              "value": "geschwiegen"
+            },
+            {
+              "op": "set",
+              "var": "spur.asche",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Mordax nickt dir am nächsten Morgen zu. Wie einem Komplizen."
+        },
+        {
+          "id": "stellen",
+          "text": "Sie tritt ins Feuerlicht. „Sag das noch mal. Vor Varro.“",
+          "next": "a2_karte",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax",
+              "value": "gestellt"
+            },
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            },
+            {
+              "op": "set",
+              "var": "spur.asche",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "spuren",
+              "value": 1
+            }
+          ],
+          "feedback": "Mordax lacht. Aber die Männer am Feuer haben gesehen, dass du keine Angst hast. Ein paar gehen."
+        }
+      ]
+    },
+    "h_dunkelheit": {
+      "id": "h_dunkelheit",
+      "act": 2,
+      "day": 4,
+      "location": "Hemlock",
+      "title": "Die große Dunkelheit",
+      "theme": "feuer",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Am Vorabend der Wahl verstummt das Summen. Nicht an einem Mast, sondern überall. Dann explodiert der Hof von Hemlock. Die Druckwelle wirft Tess gegen eine Wand.",
+        {
+          "if": {
+            "all": [
+              {
+                "var": "flags.kiko",
+                "op": "==",
+                "value": "gedeckt"
+              },
+              {
+                "not": {
+                  "var": "flags.zuender_sabotiert",
+                  "op": "==",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "text": "Fern im Westen steigt eine zweite Feuersäule auf: Grenzposten Vierzehn. Kikos Rucksack."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "var": "flags.kiko",
+                "op": "==",
+                "value": "gedeckt"
+              },
+              {
+                "var": "flags.zuender_sabotiert",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          "text": "Am Grenzposten bleibt es still. Kikos Zünder versagt. Soldaten finden ihn neben dem Dynamit."
+        },
+        {
+          "if": {
+            "var": "flags.kiko",
+            "op": "==",
+            "value": "gestoppt"
+          },
+          "text": "Kiko sitzt in der Spule, als es passiert. Er war es nicht, und alle wissen es."
+        },
+        {
+          "if": {
+            "var": "flags.kiko",
+            "op": "==",
+            "value": "gemeldet"
+          },
+          "text": "Kiko ist seit gestern im Arbeitslager. Er kann es nicht gewesen sein. Die NCR nennt trotzdem seinen Namen."
+        },
+        "Soldaten stürmen die Spule und führen Hollis Brandt in Handschellen ab. Aus jedem Lautsprecher spricht Gouverneur Pryce: „Kriegsrecht über die Drahtlande. Die Saboteure werden zur Rechenschaft gezogen.“",
+        "Im Osten, jenseits des Flusses, flackern Feuer auf."
+      ],
+      "choices": [
+        {
+          "id": "hof",
+          "text": "In den Rauch, zum Hof.",
+          "next": "h_mordax",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.hof_gesehen",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "beweis",
+              "value": 1
+            }
+          ],
+          "feedback": "Zwischen den Soldaten erkennst du Venns Trupp. Sie löschen nicht. Sie tragen Kisten weg."
+        },
+        {
+          "id": "schatten",
+          "text": "In den Schatten, die Leute von der Straße holen, bevor geschossen wird.",
+          "next": "h_mordax",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.gen",
+              "value": 1
+            }
+          ],
+          "feedback": "Marta schließt hinter dir die Tür. Im Schatten wird heute Nacht niemand erschossen."
+        },
+        {
+          "id": "fluss",
+          "text": "Richtung Fluss, zu den Feuern im Osten.",
+          "next": "h_mordax",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            }
+          ],
+          "feedback": "Du weißt, was diese Feuer bedeuten. Und wer sie gelegt hat."
+        }
+      ]
+    },
+    "h_mordax": {
+      "id": "h_mordax",
+      "act": 2,
+      "day": 4,
+      "location": "Grenzsiedlungen, Ivanpah-Ebene",
+      "title": "Feuer an der Grenze",
+      "theme": "feuer",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "In der Ivanpah-Ebene brennen die Josuabäume. Mordax nutzt das Chaos und greift mit einem Trupp der Asche die Grenzsiedlungen an.",
+        {
+          "if": {
+            "any": [
+              {
+                "var": "flags.mordax",
+                "op": "==",
+                "value": "verraten"
+              },
+              {
+                "var": "flags.mordax",
+                "op": "==",
+                "value": "gestellt"
+              }
+            ]
+          },
+          "text": "Aber er kommt nur mit zwölf Mann. Haskel ist schon da, mit Livia und zwanzig anderen, und stellt sich zwischen Mordax und die Siedler."
+        },
+        {
+          "if": {
+            "var": "flags.mordax",
+            "op": "==",
+            "value": "geschwiegen"
+          },
+          "text": "Er kommt mit sechzig Mann. Niemand hat Haskel gewarnt. Die ersten Häuser brennen schon."
+        }
+      ],
+      "choices": [
+        {
+          "id": "ausliefern",
+          "text": "Mordax entwaffnen und der NCR übergeben.",
+          "next": "h_beweis",
+          "haltung": "soldatin",
+          "if": {
+            "any": [
+              {
+                "var": "flags.mordax",
+                "op": "==",
+                "value": "verraten"
+              },
+              {
+                "var": "flags.mordax",
+                "op": "==",
+                "value": "gestellt"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax_ende",
+              "value": "ncr"
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            },
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": -1
+            }
+          ],
+          "feedback": "Die NCR hat einen Legionär zum Vorzeigen. Haskel sieht weg."
+        },
+        {
+          "id": "verbannen",
+          "text": "Haskel über Mordax richten lassen, nach dem Recht der Asche.",
+          "next": "h_beweis",
+          "haltung": "ostufer",
+          "if": {
+            "any": [
+              {
+                "var": "flags.mordax",
+                "op": "==",
+                "value": "verraten"
+              },
+              {
+                "var": "flags.mordax",
+                "op": "==",
+                "value": "gestellt"
+              }
+            ]
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax_ende",
+              "value": "verbannt"
+            },
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            }
+          ],
+          "feedback": "Haskel verbannt Mordax ohne Wasser in die Wüste. Hart, aber kein Blut."
+        },
+        {
+          "id": "verteidigen",
+          "text": "Mit den Siedlern die Häuser verteidigen.",
+          "next": "h_beweis",
+          "haltung": "flickerin",
+          "if": {
+            "var": "flags.mordax",
+            "op": "==",
+            "value": "geschwiegen"
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax_ende",
+              "value": "geflohen"
+            },
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": -1
+            },
+            {
+              "op": "set",
+              "var": "flags.haskel_verwundet",
+              "value": true,
+              "if": {
+                "var": "trust.asche",
+                "op": "<",
+                "value": 6
+              }
+            }
+          ],
+          "feedback": "Die Siedler überleben. Als Haskel endlich kommt, um seine Leute aufzuhalten, trifft ihn Mordax' Klinge."
+        },
+        {
+          "id": "ncr_rufen",
+          "text": "Fort Ostrander anfunken: Angriff an der Grenze.",
+          "next": "h_beweis",
+          "haltung": "soldatin",
+          "if": {
+            "var": "flags.mordax",
+            "op": "==",
+            "value": "geschwiegen"
+          },
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax_ende",
+              "value": "tot"
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 2
+            },
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": -2
+            },
+            {
+              "op": "set",
+              "var": "flags.haskel_verwundet",
+              "value": true
+            }
+          ],
+          "feedback": "NCR-Gewehre mähen die Angreifer nieder. Mordax stirbt. Haskel, der dazwischengehen wollte, wird schwer getroffen."
+        },
+        {
+          "id": "haskel_holen",
+          "text": "Haskel finden, damit er seine Leute selbst zurückpfeift.",
+          "next": "h_beweis",
+          "haltung": "ostufer",
+          "if": {
+            "all": [
+              {
+                "var": "flags.mordax",
+                "op": "==",
+                "value": "geschwiegen"
+              },
+              {
+                "var": "trust.asche",
+                "op": ">=",
+                "value": 5
+              }
+            ]
+          },
+          "locked_hint": "Nur möglich, wenn die Asche Tess genug vertraut, um auf sie zu hören.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.mordax_ende",
+              "value": "verbannt"
+            },
+            {
+              "op": "add",
+              "var": "trust.asche",
+              "value": 1
+            }
+          ],
+          "feedback": "Haskel glaubt dir sofort. Seine Stimme reicht, und die Hälfte von Mordax' Männern legt die Waffen nieder."
+        }
+      ]
+    },
+    "h_beweis": {
+      "id": "h_beweis",
+      "act": 2,
+      "day": 4,
+      "location": "Bunker unter dem Hof",
+      "title": "Der Beweis",
+      "theme": "nacht",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Unter dem zerstörten Hof liegt Venns Feldbüro, ein Bunker aus der Vorkriegszeit. Die Tür steht offen. Niemand bewacht ihn, alle sind draußen im Feuer.",
+        "Im Schreibtisch liegt ein Befehl mit dem Siegel des Gouverneurs: „Operation Erdung. Drei Vorfälle, Eskalation bis zum Wahltag. Verantwortlich zu machen: Lichtgenossenschaft und Ostufer.“ Unterschrift: Warren Pryce. Ausgeführt von: Sicherungstrupp Venn.",
+        {
+          "if": {
+            "var": "beweis",
+            "op": ">=",
+            "value": 3
+          },
+          "text": "Mit allem, was sie gesammelt hat, ist der Beweis lückenlos. Kein Senat der Welt kann das übersehen."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "var": "beweis",
+                "op": ">=",
+                "value": 1
+              },
+              {
+                "var": "beweis",
+                "op": "<",
+                "value": 3
+              }
+            ]
+          },
+          "text": "Zusammen mit dem, was sie schon hat, reicht es. Knapp."
+        },
+        {
+          "if": {
+            "var": "beweis",
+            "op": "==",
+            "value": 0
+          },
+          "text": "Nur dieses eine Blatt. Wenn es verloren geht, gibt es nichts mehr."
+        },
+        "Wieder befolgt jemand nur Befehle. Diesmal ist es nicht sie."
+      ],
+      "choices": [
+        {
+          "id": "einstecken",
+          "text": "Den Befehl einstecken.",
+          "next": "h_angebot",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.beweis_original",
+              "value": true
+            }
+          ],
+          "feedback": "Das Papier ist leicht. Es fühlt sich nicht so an."
+        },
+        {
+          "id": "kopie",
+          "text": "Den Befehl abschreiben und die Abschrift an Freunde schicken, bevor sie geht.",
+          "next": "h_angebot",
+          "haltung": "flickerin",
+          "if": {
+            "any": [
+              {
+                "var": "trust.gen",
+                "op": ">=",
+                "value": 6
+              },
+              {
+                "var": "trust.asche",
+                "op": ">=",
+                "value": 6
+              }
+            ]
+          },
+          "locked_hint": "Nur möglich, wenn die Genossenschaft oder die Asche Tess genug vertraut, um die Abschrift zu verstecken.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.beweis_original",
+              "value": true
+            },
+            {
+              "op": "set",
+              "var": "flags.kopie",
+              "value": true
+            }
+          ],
+          "feedback": "Ein Kind aus dem Schatten rennt mit der Abschrift los. Jetzt gibt es zwei."
+        }
+      ]
+    },
+    "h_angebot": {
+      "id": "h_angebot",
+      "act": 2,
+      "day": 4,
+      "location": "Bunker unter dem Hof",
+      "title": "Venns Ausweg",
+      "theme": "nacht",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Schritte auf der Treppe. Venn. Die Pistole in der Hand, aber gesenkt. Er sieht das Papier und schließt die Augen.",
+        "„Gib es mir, Calder. Ich verbrenne es, und Brandt ist in einer Stunde frei. Niemand muss sich entscheiden. Nicht du, nicht ich.“",
+        "Für einen Moment klingt das wie eine Lösung."
+      ],
+      "choices": [
+        {
+          "id": "annehmen",
+          "text": "Sie hält das Papier in die Flamme seines Feuerzeugs.",
+          "next": "s_schacht",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.beweis_vernichtet",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            }
+          ],
+          "feedback": "Das Papier brennt. Venn atmet aus."
+        },
+        {
+          "id": "ablehnen",
+          "text": "„Nein. Diesmal nicht.“",
+          "next": "s_schacht",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": -1
+            }
+          ],
+          "feedback": "Venn hebt die Pistole nicht. Er lässt dich gehen."
+        },
+        {
+          "id": "aussagen",
+          "text": "„Sag selbst aus, Venn. Du hast genug Befehle befolgt.“",
+          "next": "s_schacht",
+          "haltung": "ostufer",
+          "if": {
+            "var": "flags.venn_zweifel",
+            "op": "==",
+            "value": true
+          },
+          "locked_hint": "Nur möglich, wenn Venn schon an seinen Befehlen zweifelt.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.venn_aussage",
+              "value": true
+            },
+            {
+              "op": "add",
+              "var": "trust.ncr",
+              "value": 1
+            }
+          ],
+          "feedback": "Venn steckt die Pistole weg. „Ich hol Brandt raus. Danach geh ich zum Senat.“"
+        }
+      ]
+    },
+    "s_schacht": {
+      "id": "s_schacht",
+      "act": 3,
+      "day": 5,
+      "location": "Der Hof, Schacht zum Hauptschalter",
+      "title": "Der Weg zum Hauptschalter",
+      "theme": "nacht",
+      "audio": "summen",
+      "on_enter": [
+        {
+          "op": "set",
+          "var": "flags.brandt_frei",
+          "value": true,
+          "if": {
+            "any": [
+              {
+                "var": "trust.gen",
+                "op": ">=",
+                "value": 6
+              },
+              {
+                "var": "flags.venn_aussage",
+                "op": "==",
+                "value": true
+              }
+            ]
+          }
+        }
+      ],
+      "text": [
+        "Das Funkgerät an Venns Gürtel knackt. Pryce: „Der Schatten wird bei Sonnenaufgang geräumt. Jeder Widerstand ist Hochverrat.“",
+        {
+          "if": {
+            "var": "flags.beweis_vernichtet",
+            "op": "==",
+            "value": true
+          },
+          "text": "Venn starrt auf die Asche des Papiers. Der Deal ist nichts mehr wert, und beide wissen es."
+        },
+        {
+          "if": {
+            "var": "flags.brandt_frei",
+            "op": "==",
+            "value": true
+          },
+          "text": "Draußen hört Tess Brandts Stimme. Er ist frei."
+        },
+        {
+          "if": {
+            "not": {
+              "var": "flags.brandt_frei",
+              "op": "==",
+              "value": true
+            }
+          },
+          "text": "Brandt sitzt noch immer in der Zelle im Fort."
+        },
+        "Es bleibt ein Weg: hinunter in den brennenden Hof, in den Schacht zum Hauptschalter. Von dort bestimmt man, wohin der Strom des Damms fließt.",
+        "Es ist ihr schlimmster Albtraum. Ein dunkler Schacht und ein Hebel."
+      ],
+      "choices": [
+        {
+          "id": "allein",
+          "text": "Allein hinuntergehen.",
+          "next": "s_hebel",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.begleiter",
+              "value": "allein"
+            }
+          ],
+          "feedback": "Sie zählt die Sprossen. Bei vierzig hört sie auf zu zählen."
+        },
+        {
+          "id": "brandt",
+          "text": "Brandt bitten, mitzukommen.",
+          "next": "s_hebel",
+          "haltung": "flickerin",
+          "if": {
+            "var": "flags.brandt_frei",
+            "op": "==",
+            "value": true
+          },
+          "locked_hint": "Nur möglich, wenn Brandt frei ist.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.begleiter",
+              "value": "brandt"
+            }
+          ],
+          "feedback": "„Ich hab dich einmal da rausgeholt“, sagt Brandt. „Ich mach das auch zweimal.“"
+        },
+        {
+          "id": "haskel",
+          "text": "Haskel bitten, mitzukommen.",
+          "next": "s_hebel",
+          "haltung": "ostufer",
+          "if": {
+            "all": [
+              {
+                "var": "trust.asche",
+                "op": ">=",
+                "value": 6
+              },
+              {
+                "not": {
+                  "var": "flags.haskel_verwundet",
+                  "op": "==",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "locked_hint": "Nur möglich, wenn die Asche Tess vertraut und Haskel unverletzt ist.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.begleiter",
+              "value": "haskel"
+            }
+          ],
+          "feedback": "Haskel klettert vor ihr hinunter. Wie früher auf dem Förderturm."
+        },
+        {
+          "id": "venn",
+          "text": "Venn mitnehmen. Er kennt den Schacht.",
+          "next": "s_hebel",
+          "haltung": "soldatin",
+          "if": {
+            "any": [
+              {
+                "var": "flags.venn_aussage",
+                "op": "==",
+                "value": true
+              },
+              {
+                "var": "flags.venn_zweifel",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          "locked_hint": "Nur möglich, wenn Venn an seinen Befehlen zweifelt.",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.begleiter",
+              "value": "venn"
+            }
+          ],
+          "feedback": "„Diesmal gebe ich keinen Befehl“, sagt Venn. „Versprochen.“"
+        }
+      ]
+    },
+    "s_hebel": {
+      "id": "s_hebel",
+      "act": 3,
+      "day": 5,
+      "location": "Hauptschalter, Hoover-Leitung",
+      "title": "Die Entscheidung",
+      "theme": "nacht",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Unten ist es dunkel. Nur die Notlampen glimmen rot. Vor Tess drei Hebel, alt, schwer, beschriftet mit Kreide: WEST. HEMLOCK. OST.",
+        {
+          "if": {
+            "var": "flags.begleiter",
+            "op": "==",
+            "value": "allein"
+          },
+          "text": "Sie ist allein. Ihr Atem ist das Lauteste im Schacht. Dann hört sie etwas anderes, auf dem tauben Ohr: Danis Stimme. Was sie damals gesagt hat, versteht sie immer noch nicht."
+        },
+        {
+          "if": {
+            "var": "flags.begleiter",
+            "op": "==",
+            "value": "brandt"
+          },
+          "text": "Brandt hält die Lampe. „Ich sag dir nicht, welchen. Das hab ich mir geschworen.“"
+        },
+        {
+          "if": {
+            "var": "flags.begleiter",
+            "op": "==",
+            "value": "haskel"
+          },
+          "text": "Haskel summt das Lied. Er kennt den Text. Mitten im zweiten Vers fällt er ihr wieder ein."
+        },
+        {
+          "if": {
+            "var": "flags.begleiter",
+            "op": "==",
+            "value": "venn"
+          },
+          "text": "Venn steht hinter ihr, die Hände in den Taschen. Er sagt nichts. Das ist das Mutigste, was sie ihn je hat tun sehen."
+        },
+        "Niemand gibt ihr einen Befehl. Zum ersten Mal entscheidet sie selbst, wohin der Strom fließt."
+      ],
+      "choices": [
+        {
+          "id": "west",
+          "text": "Nach Westen. Der Strom fließt weiter nach Kalifornien, und der Beweis geht an den Senat.",
+          "next": "e_west",
+          "haltung": "soldatin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.ende",
+              "value": "west"
+            }
+          ]
+        },
+        {
+          "id": "hemlock",
+          "text": "Nach Hemlock. Der Strom bleibt in den Drahtlanden, der Westen geht dunkel.",
+          "next": "e_hemlock",
+          "haltung": "flickerin",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.ende",
+              "value": "hemlock"
+            }
+          ]
+        },
+        {
+          "id": "ost",
+          "text": "Nach Osten. Eine Leitung über den Fluss, und Haskel bekommt die Macht zu verhandeln.",
+          "next": "e_ost",
+          "haltung": "ostufer",
+          "effects": [
+            {
+              "op": "set",
+              "var": "flags.ende",
+              "value": "ost"
+            }
+          ]
+        }
+      ]
+    },
+    "e_west": {
+      "id": "e_west",
+      "act": "ende",
+      "day": 5,
+      "location": "Sacramento und die Drahtlande",
+      "title": "Ende der NCR",
+      "theme": "hell",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        {
+          "if": {
+            "any": [
+              {
+                "not": {
+                  "var": "flags.beweis_vernichtet",
+                  "op": "==",
+                  "value": true
+                }
+              },
+              {
+                "var": "flags.kopie",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          "text": "Tess Calder übergab den Beweis dem Senat. Gouverneur Pryce wurde abberufen."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "not": {
+                  "any": [
+                    {
+                      "not": {
+                        "var": "flags.beweis_vernichtet",
+                        "op": "==",
+                        "value": true
+                      }
+                    },
+                    {
+                      "var": "flags.kopie",
+                      "op": "==",
+                      "value": true
+                    }
+                  ]
+                }
+              },
+              {
+                "var": "flags.venn_aussage",
+                "op": "==",
+                "value": true
+              }
+            ]
+          },
+          "text": "Tess Calder hatte kein Papier mehr, aber einen Zeugen. Venns Aussage reichte. Gouverneur Pryce wurde abberufen."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "not": {
+                  "any": [
+                    {
+                      "not": {
+                        "var": "flags.beweis_vernichtet",
+                        "op": "==",
+                        "value": true
+                      }
+                    },
+                    {
+                      "var": "flags.kopie",
+                      "op": "==",
+                      "value": true
+                    }
+                  ]
+                }
+              },
+              {
+                "not": {
+                  "var": "flags.venn_aussage",
+                  "op": "==",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "text": "Tess Calder hatte kein Papier mehr und keinen Zeugen. Der Senat glaubte dem Gouverneur. Pryce wurde Senator, und Tess bekam eine zweite Medaille. Auch diese Schachtel öffnete sie nie."
+        },
+        "Die Drahtlande wurden ein Bezirk der NCR, mit Gerichten, Schulen und Krankenstationen.",
+        {
+          "if": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "not": {
+                      "var": "flags.beweis_vernichtet",
+                      "op": "==",
+                      "value": true
+                    }
+                  },
+                  {
+                    "var": "flags.kopie",
+                    "op": "==",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "var": "trust.ncr",
+                "op": ">=",
+                "value": 6
+              }
+            ]
+          },
+          "text": "Die Lichtsteuer wurde halbiert. Tess wurde Leiterin der Strombehörde. Sie änderte vieles, aber nicht genug."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "any": [
+                  {
+                    "not": {
+                      "var": "flags.beweis_vernichtet",
+                      "op": "==",
+                      "value": true
+                    }
+                  },
+                  {
+                    "var": "flags.kopie",
+                    "op": "==",
+                    "value": true
+                  }
+                ]
+              },
+              {
+                "var": "trust.ncr",
+                "op": "<",
+                "value": 6
+              }
+            ]
+          },
+          "text": "Die Lichtsteuer blieb. Der Behörde war eine Leitungsläuferin, die Gouverneure stürzt, nicht ganz geheuer. Tess lief weiter Abschnitt sieben ab."
+        }
+      ],
+      "choices": [],
+      "ending": {
+        "faction": "ncr",
+        "title": "Ende der NCR"
+      }
+    },
+    "e_hemlock": {
+      "id": "e_hemlock",
+      "act": "ende",
+      "day": 5,
+      "location": "Hemlock",
+      "title": "Ende der Genossenschaft",
+      "theme": "schatten",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        "Tess Calder leitete den Strom des Damms in die Drahtlande. Zum ersten Mal brannte im Schatten von Hemlock elektrisches Licht.",
+        {
+          "if": {
+            "var": "trust.gen",
+            "op": ">=",
+            "value": 6
+          },
+          "text": "Die Genossenschaft machte Tess zur Hauptingenieurin. Sie baute Sicherungen in jede Abzweigung."
+        },
+        {
+          "if": {
+            "var": "trust.gen",
+            "op": "<",
+            "value": 6
+          },
+          "text": "Die Genossenschaft nahm den Strom, aber nicht die Frau in der alten NCR-Uniform. Tess flickte weiter, ohne Titel und ohne Dank."
+        },
+        "Die NCR schickte Truppen, doch die Leitung ließ sich nicht besetzen, ohne sie zu zerstören. Die Freiheit der Drahtlande war echt, aber zerbrechlich.",
+        "Auf den Steckbriefen der NCR stand nicht mehr „Heldin vom Damm“, sondern „Verräterin“."
+      ],
+      "choices": [],
+      "ending": {
+        "faction": "gen",
+        "title": "Ende der Genossenschaft"
+      }
+    },
+    "e_ost": {
+      "id": "e_ost",
+      "act": "ende",
+      "day": 5,
+      "location": "Die Schlackenhalde",
+      "title": "Ende der Asche",
+      "theme": "ostufer",
+      "audio": "summen",
+      "on_enter": [],
+      "text": [
+        {
+          "if": {
+            "var": "flags.name_teshka",
+            "op": "==",
+            "value": true
+          },
+          "text": "Teshka, wie sie sich nun wieder nannte, legte eine Leitung über den Colorado."
+        },
+        {
+          "if": {
+            "not": {
+              "var": "flags.name_teshka",
+              "op": "==",
+              "value": true
+            }
+          },
+          "text": "Tess Calder legte eine Leitung über den Colorado."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "var": "trust.asche",
+                "op": ">=",
+                "value": 6
+              },
+              {
+                "not": {
+                  "var": "flags.haskel_verwundet",
+                  "op": "==",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "text": "Mit dem Strom in der Hand zwang Haskel die NCR an den Verhandlungstisch. Der Vertrag von Mast 247 teilte den Damm zwischen West und Ost."
+        },
+        {
+          "if": {
+            "all": [
+              {
+                "var": "trust.asche",
+                "op": "<",
+                "value": 6
+              },
+              {
+                "not": {
+                  "var": "flags.haskel_verwundet",
+                  "op": "==",
+                  "value": true
+                }
+              }
+            ]
+          },
+          "text": "Haskel nahm die Leitung, aber seine Leute trauten der Frau aus der NCR-Armee nicht. Erst nach einem Winter voller Drohungen kam der Vertrag von Mast 247 zustande."
+        },
+        {
+          "if": {
+            "var": "flags.haskel_verwundet",
+            "op": "==",
+            "value": true
+          },
+          "text": "Haskel unterschrieb den Vertrag von Mast 247 mit zitternder Hand. Zwei Wochen später starb er an seiner Wunde. Livia führte die Asche weiter."
+        },
+        "Am Ostufer brannte zum ersten Mal Licht. Ob die Asche sich wirklich geändert hatte, beantwortete erst die nächste Generation."
+      ],
+      "choices": [],
+      "ending": {
+        "faction": "asche",
+        "title": "Ende der Asche"
+      }
+    }
+  },
+  "epilogue_cards": [
+    {
+      "id": "brandt_verraten",
+      "figure": "Hollis Brandt",
+      "if": {
+        "var": "flags.brandt_verraten",
+        "op": "==",
+        "value": true
+      },
+      "text": "Hollis Brandt wusste, wer die Karte gezeichnet hatte. Er sprach nie wieder mit ihr."
+    },
+    {
+      "id": "brandt_west",
+      "figure": "Hollis Brandt",
+      "if": {
+        "all": [
+          {
+            "var": "flags.ende",
+            "op": "==",
+            "value": "west"
+          },
+          {
+            "not": {
+              "var": "flags.brandt_verraten",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Brandt kam frei. In der Spule hing ein Bild von Tess als junger Pionierin. Nach ihrem Hebel nahm er es ab. Ein Jahr später hängte er es wieder auf."
+    },
+    {
+      "id": "brandt_hemlock_frei",
+      "figure": "Hollis Brandt",
+      "if": {
+        "all": [
+          {
+            "var": "flags.ende",
+            "op": "==",
+            "value": "hemlock"
+          },
+          {
+            "var": "flags.brandt_frei",
+            "op": "==",
+            "value": true
+          },
+          {
+            "not": {
+              "var": "flags.brandt_verraten",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Die Genossenschaft wählte Brandt zum Sprecher. Bei seiner ersten Rede sah er nur eine Person in der Menge an."
+    },
+    {
+      "id": "brandt_hemlock_haft",
+      "figure": "Hollis Brandt",
+      "if": {
+        "all": [
+          {
+            "var": "flags.ende",
+            "op": "==",
+            "value": "hemlock"
+          },
+          {
+            "not": {
+              "var": "flags.brandt_frei",
+              "op": "==",
+              "value": true
+            }
+          },
+          {
+            "not": {
+              "var": "flags.brandt_verraten",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Die NCR ließ Brandt erst nach drei Monaten frei, gegen das Versprechen von Ruhe. Die Genossenschaft hatte ihn längst in Abwesenheit zum Sprecher gewählt."
+    },
+    {
+      "id": "brandt_ost",
+      "figure": "Hollis Brandt",
+      "if": {
+        "all": [
+          {
+            "var": "flags.ende",
+            "op": "==",
+            "value": "ost"
+          },
+          {
+            "not": {
+              "var": "flags.brandt_verraten",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Brandt verstand nie, warum Tess den Strom über den Fluss gab. Aber er schickte jeden Monat Ersatzteile ans Ostufer."
+    },
+    {
+      "id": "kiko_gestoppt",
+      "figure": "Kiko",
+      "if": {
+        "var": "flags.kiko",
+        "op": "==",
+        "value": "gestoppt"
+      },
+      "text": "Kiko flickte später Leitungen für die Genossenschaft. Er grüßte Tess nie, aber er lebte."
+    },
+    {
+      "id": "kiko_bombe",
+      "figure": "Kiko",
+      "if": {
+        "all": [
+          {
+            "var": "flags.kiko",
+            "op": "==",
+            "value": "gedeckt"
+          },
+          {
+            "not": {
+              "var": "flags.zuender_sabotiert",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Die Bombe am Grenzposten tötete zwei Flicker. Kiko wurde am Galgenmast bei 247 gehängt. Tess hat die Stelle nie wieder angefasst."
+    },
+    {
+      "id": "kiko_blind",
+      "figure": "Kiko",
+      "if": {
+        "all": [
+          {
+            "var": "flags.kiko",
+            "op": "==",
+            "value": "gedeckt"
+          },
+          {
+            "var": "flags.zuender_sabotiert",
+            "op": "==",
+            "value": true
+          }
+        ]
+      },
+      "text": "Kiko kam mit fünf Jahren Arbeitslager davon. Erst Jahre später fand er heraus, wer seinen Zünder umgebogen hatte. Er schickte Tess eine Glühbirne mit einer Hand darin, aus Kupferdraht."
+    },
+    {
+      "id": "kiko_gemeldet",
+      "figure": "Kiko",
+      "if": {
+        "var": "flags.kiko",
+        "op": "==",
+        "value": "gemeldet"
+      },
+      "text": "Kiko kam aus dem Arbeitslager zurück, älter und stiller. Im Schatten nannte man Tess seitdem nur noch „die vom Funkgerät“."
+    },
+    {
+      "id": "haskel_west",
+      "figure": "Haskel",
+      "if": {
+        "all": [
+          {
+            "var": "flags.ende",
+            "op": "==",
+            "value": "west"
+          },
+          {
+            "not": {
+              "var": "flags.haskel_verwundet",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Haskel bekam keinen Strom und keinen Vertrag. Aber er bekam einen Brief von seiner Schwester, jedes Jahr am Tag der Schlacht."
+    },
+    {
+      "id": "haskel_hemlock",
+      "figure": "Haskel",
+      "if": {
+        "all": [
+          {
+            "var": "flags.ende",
+            "op": "==",
+            "value": "hemlock"
+          },
+          {
+            "not": {
+              "var": "flags.haskel_verwundet",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Haskel sah von der anderen Seite des Flusses zu, wie Hemlock hell wurde. Er wartete auf seinen Teil. Er wartet noch."
+    },
+    {
+      "id": "haskel_tot",
+      "figure": "Haskel",
+      "if": {
+        "all": [
+          {
+            "var": "flags.haskel_verwundet",
+            "op": "==",
+            "value": true
+          },
+          {
+            "not": {
+              "var": "flags.ende",
+              "op": "==",
+              "value": "ost"
+            }
+          }
+        ]
+      },
+      "text": "Haskel starb an seiner Wunde, bevor Tess ihn noch einmal sah. Auf seinem Grab liegen drei Kupferpunkte."
+    },
+    {
+      "id": "mordax_verbannt",
+      "figure": "Mordax",
+      "if": {
+        "var": "flags.mordax_ende",
+        "op": "==",
+        "value": "verbannt"
+      },
+      "text": "Mordax wurde verbannt, aber nicht vergessen. Manchmal sieht man im Osten Feuer, wo keine sein sollten."
+    },
+    {
+      "id": "mordax_ncr",
+      "figure": "Mordax",
+      "if": {
+        "var": "flags.mordax_ende",
+        "op": "==",
+        "value": "ncr"
+      },
+      "text": "Die NCR stellte Mordax in Sacramento vor Gericht, als letzten Legionär. Die Asche hat Tess das nie ganz verziehen."
+    },
+    {
+      "id": "mordax_tot",
+      "figure": "Mordax",
+      "if": {
+        "var": "flags.mordax_ende",
+        "op": "==",
+        "value": "tot"
+      },
+      "text": "Mordax starb in der Ivanpah-Ebene unter NCR-Gewehren. Am Ostufer erzählt man sich, Tess habe sie gerufen."
+    },
+    {
+      "id": "mordax_geflohen",
+      "figure": "Mordax",
+      "if": {
+        "var": "flags.mordax_ende",
+        "op": "==",
+        "value": "geflohen"
+      },
+      "text": "Mordax floh nach Osten, zu den Resten der Legion. Er kam zurück, drei Jahre später. Aber das ist eine andere Geschichte."
+    },
+    {
+      "id": "venn_aussage",
+      "figure": "Elias Venn",
+      "if": {
+        "var": "flags.venn_aussage",
+        "op": "==",
+        "value": true
+      },
+      "text": "Captain Venn sagte gegen Pryce aus und verlor seinen Rang. Er wurde Leitungsläufer in Abschnitt sieben. Bei Mast 247 klopft er dreimal, bevor er hochklettert."
+    },
+    {
+      "id": "venn_zweifel",
+      "figure": "Elias Venn",
+      "if": {
+        "all": [
+          {
+            "var": "flags.venn_zweifel",
+            "op": "==",
+            "value": true
+          },
+          {
+            "not": {
+              "var": "flags.venn_aussage",
+              "op": "==",
+              "value": true
+            }
+          }
+        ]
+      },
+      "text": "Venn quittierte den Dienst, ohne auszusagen. Man sah ihn noch manchmal in der Spule, immer allein, immer mit dem Rücken zur Wand."
+    },
+    {
+      "id": "venn_befehle",
+      "figure": "Elias Venn",
+      "if": {
+        "not": {
+          "any": [
+            {
+              "var": "flags.venn_zweifel",
+              "op": "==",
+              "value": true
+            },
+            {
+              "var": "flags.venn_aussage",
+              "op": "==",
+              "value": true
+            }
+          ]
+        }
+      },
+      "text": "Venn blieb Captain. Er gab weiter Befehle. Er schlief schlecht."
+    },
+    {
+      "id": "marta",
+      "figure": "Marta",
+      "if": {
+        "var": "flags.marken_witwe",
+        "op": "==",
+        "value": true
+      },
+      "text": "Marta hob die drei Brennstunden-Marken auf. Sie hängen heute über ihrer Pumpe, die nichts mehr kostet. Oder noch, je nachdem, wen man fragt."
+    },
+    {
+      "id": "livia",
+      "figure": "Livia",
+      "if": {
+        "var": "flags.livia_bote",
+        "op": "==",
+        "value": true
+      },
+      "text": "Livia handelte bald nicht mehr mit Draht, sondern mit Verträgen. Den gestohlenen Passierschein hat sie gerahmt."
+    },
+    {
+      "id": "tomas",
+      "figure": "Tomas",
+      "if": {
+        "var": "flags.feuer",
+        "op": "==",
+        "value": "eingegriffen"
+      },
+      "text": "Tomas, den Tess aus dem Feuer geholt hatte, wurde Leitungsläufer. Er summt beim Klettern ein Lied ohne Worte."
+    },
+    {
+      "id": "tess_soldatin",
+      "figure": "Tess",
+      "if": {
+        "all": [
+          {
+            "var": "haltung.soldatin",
+            "op": ">=",
+            "ref": "haltung.flickerin"
+          },
+          {
+            "var": "haltung.soldatin",
+            "op": ">=",
+            "ref": "haltung.ostufer"
+          }
+        ]
+      },
+      "text": "Tess blieb, was sie immer gewesen war: verlässlich. Aber den letzten Hebel hatte sie ohne Befehl umgelegt, und das wusste sie."
+    },
+    {
+      "id": "tess_flickerin",
+      "figure": "Tess",
+      "if": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "haltung.soldatin",
+                  "op": ">=",
+                  "ref": "haltung.flickerin"
+                },
+                {
+                  "var": "haltung.soldatin",
+                  "op": ">=",
+                  "ref": "haltung.ostufer"
+                }
+              ]
+            }
+          },
+          {
+            "all": [
+              {
+                "var": "haltung.flickerin",
+                "op": ">=",
+                "ref": "haltung.soldatin"
+              },
+              {
+                "var": "haltung.flickerin",
+                "op": ">=",
+                "ref": "haltung.ostufer"
+              }
+            ]
+          }
+        ]
+      },
+      "text": "Tess reparierte weiter Dinge, die sie fand, und gab jedem einen Namen. Den Hauptschalter nannte sie Dani."
+    },
+    {
+      "id": "tess_ostufer",
+      "figure": "Tess",
+      "if": {
+        "all": [
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "haltung.soldatin",
+                  "op": ">=",
+                  "ref": "haltung.flickerin"
+                },
+                {
+                  "var": "haltung.soldatin",
+                  "op": ">=",
+                  "ref": "haltung.ostufer"
+                }
+              ]
+            }
+          },
+          {
+            "not": {
+              "all": [
+                {
+                  "var": "haltung.flickerin",
+                  "op": ">=",
+                  "ref": "haltung.soldatin"
+                },
+                {
+                  "var": "haltung.flickerin",
+                  "op": ">=",
+                  "ref": "haltung.ostufer"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "text": "Tess nahm die Lederschiene vom Handgelenk und trug sie nie wieder. Die drei Kupferpunkte sah jetzt jeder."
+    },
+    {
+      "id": "schluss",
+      "figure": null,
+      "if": null,
+      "text": "In der ersten Nacht nach dem Hebel ließ Tess das Licht aus. Zum ersten Mal seit drei Jahren."
+    }
+  ]
+}
