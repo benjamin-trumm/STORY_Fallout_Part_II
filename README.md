@@ -12,6 +12,8 @@ drahtlande/
 └── data/drahtlande_story.json Die komplette Geschichte (Szenen, Entscheidungen, Werte)
 ```
 
+Die Seite beginnt mit einer kurzen Einführung (Welt, Figur, Fraktionen, Karte). Über den Button „Karte“ lässt sich die Karte der Drahtlande jederzeit ein- und ausblenden; sie markiert den Ort der aktuellen Szene. Orte lassen sich anklicken und zeigen dann Beschreibung, zuständige Fraktion und den aktuellen Beziehungswert. Die Karte wird in `js/engine.js` gezeichnet (Abschnitt „Karte der Drahtlande“).
+
 Text und Entscheidungen änderst du nur in `data/drahtlande_story.json`. Die Engine muss dafür nicht angefasst werden.
 
 ## Lokal starten (VS Code)
