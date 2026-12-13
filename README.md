@@ -1,51 +1,41 @@
 # Die Drahtlande
 
-Interaktive Geschichte im Stil von Fallout: New Vegas. Reines HTML, CSS und JavaScript, ohne Build-Schritt.
+Interaktive Geschichte nach Fallout: New Vegas, Fassung 3.1. Tess Calder, Leitungsläuferin der NCR, findet fünf Tage vor der Wahl die Hochspannungsleitung bei Mast 247 durchtrennt und muss herausfinden, wer geschnitten hat. Vier Entscheidungen, vier Enden, 7 Seiten pro Durchgang.
 
 ## Ordnerstruktur
 
 ```
-drahtlande/
-├── index.html                 Seitengerüst
-├── css/style.css              Gestaltung und responsives Layout (Handy, Tablet, Desktop)
-├── js/engine.js               Engine: Story, Karte mit Animation, Klänge, Spielstand
-└── data/drahtlande_story.json Die komplette Geschichte (Szenen, Entscheidungen, Werte)
+index.html                         Die fertige Seite (eine Datei, Story eingebettet, läuft ohne Webserver)
+storyline/
+├── drahtlande_story.json          Die komplette Geschichte (Szenen, Entscheidungen, Werte)
+├── drahtlande_prototyp.html       Dieselbe Seite wie index.html (Ausgabe des Build-Skripts)
+├── drahtlande_prototyp_v2_alt.html Gestaltungsrahmen (Himmel, Karte, Farben), Grundlage des Builds
+├── drahtlande_seitenbaum.html/.png Übersicht aller Seiten und Entscheidungen
+└── quellen/
+    ├── make_story.py              Schreibt drahtlande_story.json
+    ├── build_prototyp.py          Baut drahtlande_prototyp.html aus JSON und Gestaltungsrahmen
+    └── build_seitenbaum.py        Baut den Seitenbaum
 ```
 
-Die Seite beginnt mit einer kurzen Einführung (Welt, Figur, Fraktionen). Die Karte der Drahtlande ist immer eingeblendet: auf dem Handy und Tablet über der Szene, auf dem Desktop (ab 1024 px) als mitlaufende Spalte rechts neben der Geschichte. Eine pulsierende Markierung zeigt, wo Tess gerade ist; wechselt der Ort, zeichnet sich ihr Weg als Linie über die Karte. Ein Klick auf die Karte oder auf „Vergrößern“ öffnet eine Großansicht (auf dem Handy mit dem Finger verschiebbar, Esc oder „Schließen“ beendet sie). Orte lassen sich anklicken und zeigen direkt am Mauszeiger ein Infofenster mit Beschreibung, zuständige Fraktion und den aktuellen Beziehungswert. Oben läuft eine Uhr mit den fünf Tagen bis zur Wahl.
+## Funktionen der Seite
 
-Klänge werden im Browser mit Web Audio erzeugt (keine Audiodateien): ein leises elektrisches Brummen und Knistern wie am Kartenbildschirm eines Armband-Terminals sowie trockene Hover- und Klickgeräusche. In der Steuerleiste gibt es dafür nur einen Lautstärkeregler; ein Klick auf „Lautstärke“ schaltet den Ton stumm, ein weiterer Klick wieder ein. Lautstärke und Stummschaltung werden gespeichert.
+- Einleitung ohne Spoiler: Welt, Wahl, Figur, Fraktionen (NCR, Lichtgenossenschaft, Asche).
+- Akte oben mit Vertrauen der Fraktionen, Folgen der Entscheidungen, Beweisen und Stärke am Wahltag. Folgen der letzten Wahl stehen gelb umrandet oben auf jeder Seite.
+- Karte mit echten Orten aus New Vegas (Boulder City, Camp McCarran, Fortification Hill, Mojave Outpost, Primm, Ivanpah, Eldorado-Trockensee) als Pop-up: 4 Zoomstufen (Mausrad zum Mauszeiger, Pinch auf dem Handy), verschieben per Ziehen. Schrift, Symbole und Linien bleiben beim Zoomen gleich groß. Ein Ping markiert den aktuellen Ort.
+- Ton mit Web Audio erzeugt, keine Audiodateien: gedämpftes Summen, Klick- und Hover-Töne, ein Geigerzähler, der je nach Strahlung am Ort schneller tickt. Standardmäßig an und leise, startet beim ersten Klick. Lautstärkeregler und Stummschalten werden gespeichert.
+- Responsiv: auf dem Handy eine Leiste mit vier Knöpfen (Zurück, Karte, Ton, Neu), die Akte lässt sich einklappen.
+- Der Spielstand wird im Browser gespeichert (localStorage). „Neu“ setzt ihn zurück.
 
-Text und Entscheidungen änderst du nur in `data/drahtlande_story.json`. Die Engine muss dafür nicht angefasst werden.
-
-## Lokal starten (VS Code)
-
-Die Seite lädt die Story per `fetch`. Das funktioniert nur über einen Webserver, nicht per Doppelklick auf `index.html`.
-
-1. Ordner `drahtlande` in VS Code öffnen (Datei → Ordner öffnen).
-2. Erweiterung **Live Server** (Ritwick Dey) installieren.
-3. Rechtsklick auf `index.html` → **Open with Live Server**.
-
-Alternative im Terminal (Python ist meist installiert):
+## Geschichte ändern
 
 ```
-cd drahtlande
-python3 -m http.server 8000
+cd storyline/quellen
+python3 make_story.py ../drahtlande_story.json
+python3 build_prototyp.py
+python3 build_seitenbaum.py
+cp ../drahtlande_prototyp.html ../../index.html
 ```
 
-Dann im Browser `http://localhost:8000` öffnen.
+## Starten und hosten
 
-## Hosten
-
-Es ist eine statische Seite. Jeder Static Host funktioniert, zum Beispiel:
-
-- **GitHub Pages:** Inhalt des Ordners in ein Repository legen, dann unter Settings → Pages den Branch `main` und Ordner `/ (root)` wählen.
-- **Netlify:** Auf app.netlify.com/drop den Ordner `drahtlande` per Drag-and-drop hochladen.
-- **Vercel:** Repository importieren, Framework „Other“, kein Build-Befehl.
-
-Wichtig: `index.html` muss im obersten Ordner der Seite liegen, und die Unterordner `css`, `js` und `data` müssen mit hochgeladen werden.
-
-## Hinweise
-
-- Schriften kommen von Google Fonts, dafür braucht die Seite Internet.
-- Der Spielstand wird im Browser gespeichert (localStorage). „Neu beginnen“ setzt ihn zurück.
+`index.html` per Doppelklick öffnen, oder lokal mit `python3 -m http.server 8000` und `http://localhost:8000`. Es ist eine statische Seite, jeder Static Host funktioniert (GitHub Pages: Branch `main`, Ordner `/ (root)`). Schriften kommen von Google Fonts, dafür braucht die Seite Internet.
