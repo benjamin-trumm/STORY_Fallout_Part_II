@@ -172,7 +172,9 @@ code{font-size:13px;overflow-wrap:anywhere}
 #mapbox .mhead div{display:flex;gap:6px}
 #mapbox .mhead button{padding:8px 12px}
 #mapbox .mapwrap{margin:6px 0}
-#mapbox .map{min-width:0}
+#mapbox .map{min-width:0;max-height:max(220px,58vh);max-height:max(220px,58dvh)}
+#mapbox .mpanel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+#mapbox .mapinfo{scroll-margin-top:60px}
 #mapbox.zoom .map{min-width:900px}
 body.noscroll{overflow:hidden}
 @media(max-width:600px){.akte{gap:6px}.akte .meter{padding:7px 9px}.akte .hint{font-size:10.5px}.akte .val{font-size:14px}.akte .fol{font-size:12px}}
@@ -4030,7 +4032,8 @@ function pickPlace(g) {
   const blk = g.closest('.mapblock'); if (!blk) return;
   blk.querySelectorAll('.pl.sel').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-pressed', 'false'); });
   g.classList.add('sel'); g.setAttribute('aria-pressed', 'true');
-  blk.querySelector('.mapinfo').innerHTML = placeInfo(g.dataset.k);
+  const info = blk.querySelector('.mapinfo'); info.innerHTML = placeInfo(g.dataset.k);
+  if (info.closest('#mapbox')) info.scrollIntoView({block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 }
 document.addEventListener('click', e => { const g = e.target.closest && e.target.closest('.map .pl'); if (g) pickPlace(g); });
 document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.map .pl')) { e.preventDefault(); pickPlace(e.target); } });
@@ -4104,6 +4107,8 @@ function mapSVG(here) {
   let n = 0; while (n < 34) { const x = 30 + rnd() * 800, y = 30 + rnd() * 560;
     if (x > 690 && x < 740) continue; if (taken.some(([a, b]) => Math.hypot(a - x, b - y) < 70)) continue; taken.push([x, y]); n++;
     h += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)})" class="ico dim"><rect x="-5" y="-5" width="10" height="10"/><g>${ICON.fremd}</g></g>`; }
+  // Vignette: über Gelände, Straßen und Leitung, unter Orten und Namen
+  h += `<rect width="${W}" height="${H}" fill="url(#${uid}v)"/>`;
   // Orte aus der Geschichte
   for (const [k, p] of Object.entries(P)) {
     const on = k === here;
@@ -4116,7 +4121,6 @@ function mapSVG(here) {
   h += `<text class="reg" x="230" y="120">Gebiet der NCR</text><text class="reg" x="830" y="440" text-anchor="end">Ostufer</text><text class="reg" x="260" y="600">Mojave</text>`;
   // Vignette und Rahmen mit Skala, Eckwinkeln und Fadenkreuzen
   
-  h += `<rect width="${W}" height="${H}" fill="url(#${uid}v)"/>`;
   let fr = `<rect x="6" y="6" width="${W - 12}" height="${H - 12}" fill="none" stroke="#FFB642" stroke-opacity=".5"/>`;
   for (let x = 20; x < W - 10; x += 10) { const L = x % 100 === 0 ? 9 : 4; fr += `<path d="M${x} 6v${L}M${x} ${H - 6}v-${L}"/>`; }
   for (let y = 20; y < H - 10; y += 10) { const L = y % 100 === 0 ? 9 : 4; fr += `<path d="M6 ${y}h${L}M${W - 6} ${y}h-${L}"/>`; }
