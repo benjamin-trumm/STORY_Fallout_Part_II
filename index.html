@@ -3942,20 +3942,23 @@ function sky(off) {
   s.innerHTML = h; s.classList.toggle('off', off);
 }
 
-let ctx, osc, gain;
+let ctx, osc, gain, master;
+// Safari gibt Web Audio deutlich leiser aus, dort etwas anheben
+const SAFARI = /^((?!chrome|chromium|crios|fxios|android|edg).)*safari/i.test(navigator.userAgent);
+const out = () => { if (!master) { master = ctx.createGain(); master.gain.value = SAFARI ? 2 : 1; master.connect(ctx.destination); } return master; };
 let vol = 12;
 try { const v = localStorage.getItem('drahtlande_vol2'); if (v !== null && +v >= 0 && +v <= 100) vol = +v; } catch (e) { }
 function hum(on) { try { if (humOn && on) { ctx = ctx || new AudioContext(); ctx.resume();
-    if (!osc) { osc = ctx.createOscillator(); gain = ctx.createGain(); osc.type = 'sawtooth'; osc.frequency.value = 60; gain.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 160; lp.Q.value = .5; osc.connect(lp).connect(gain).connect(ctx.destination); osc.start(); }
+    if (!osc) { osc = ctx.createOscillator(); gain = ctx.createGain(); osc.type = 'sawtooth'; osc.frequency.value = 60; gain.gain.value = 0; const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 160; lp.Q.value = .5; osc.connect(lp).connect(gain).connect(out()); osc.start(); }
     gain.gain.setTargetAtTime(vol / 100 * .05, ctx.currentTime, .2); }
   else if (osc) { const o = osc; gain.gain.setTargetAtTime(0, ctx.currentTime, .1); osc = null; setTimeout(() => { try { o.stop(); } catch (e) { } }, 400); } } catch (e) { } }
 let noiseBuf = null;
 function nbuf() { if (!noiseBuf) { const n = ctx.sampleRate * .2; noiseBuf = ctx.createBuffer(1, n, ctx.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; } return noiseBuf; }
 function burst(t, dur, f, q, amp, type) { const s = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = nbuf();
   bp.type = type || 'bandpass'; bp.frequency.value = f; bp.Q.value = q; g.gain.setValueAtTime(amp, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur);
-  s.connect(bp).connect(g).connect(ctx.destination); s.start(t, Math.random() * .15); s.stop(t + dur + .01); }
+  s.connect(bp).connect(g).connect(out()); s.start(t, Math.random() * .15); s.stop(t + dur + .01); }
 function thump(t, f, dur, amp) { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * .6, t + dur);
-  g.gain.setValueAtTime(amp, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + dur + .01); }
+  g.gain.setValueAtTime(amp, t); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(out()); o.start(t); o.stop(t + dur + .01); }
 function tick(kind) { try { if (!humOn) return; ctx = ctx || new AudioContext(); ctx.resume(); const t = ctx.currentTime + .005, v = vol / 100;
   if (kind === 'hover') { burst(t, .018, 3800, 4, v * .05); return; }
   if (kind === 'geiger') { const a = v * (.18 + Math.random() * .12); burst(t, .0015, 6000, .7, a, 'highpass'); burst(t, .012, 3300, 9, a * .8); thump(t, 900, .006, a * .35); return; }
@@ -4054,24 +4057,55 @@ const ICON = {
   west: '<path d="M3-4L-2 0 3 4" fill="none" stroke-width="2"/>',
   fremd: '<circle r="1.6"/>'
 };
+// Gelände als fertiges Bild: Safari verwirft den SVG-Filter bei starkem Zoom (grau), daher einmal per Canvas rechnen
+let terrainURL = null;
+function terrain() {
+  if (terrainURL) return terrainURL;
+  try {
+    const W = 860, H = 620, S = 1.5, cw = Math.round(W * S), ch = Math.round(H * S);
+    let sd = 11; const r = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    const perm = new Uint8Array(512), p = [...Array(256).keys()];
+    for (let i = 255; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; }
+    for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+    const gx = new Float32Array(256), gy = new Float32Array(256);
+    for (let i = 0; i < 256; i++) { const a = r() * Math.PI * 2; gx[i] = Math.cos(a); gy[i] = Math.sin(a); }
+    const fade = t => t * t * (3 - 2 * t);
+    const noise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), xf = x - xi, yf = y - yi, X = xi & 255, Y = yi & 255;
+      const d = (h, dx, dy) => gx[h] * dx + gy[h] * dy;
+      const a = perm[perm[X] + Y], b = perm[perm[X + 1] + Y], c = perm[perm[X] + Y + 1], e = perm[perm[X + 1] + Y + 1];
+      const u = fade(xf), v = fade(yf), n0 = d(a, xf, yf) + u * (d(b, xf - 1, yf) - d(a, xf, yf)), n1 = d(c, xf, yf - 1) + u * (d(e, xf - 1, yf - 1) - d(c, xf, yf - 1));
+      return n0 + v * (n1 - n0); };
+    // Höhe wie feTurbulence fractalNoise (.0085, 6 Oktaven) plus Alpha-Matrix 1.4a - .35
+    const hgt = new Float32Array(cw * ch);
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      let f = .0085, amp = 1, sum = 0; const ux = x / S, uy = y / S;
+      for (let o = 0; o < 6; o++) { sum += noise(ux * f, uy * f) * amp; f *= 2; amp /= 2; }
+      hgt[y * cw + x] = Math.min(1, Math.max(0, 1.4 * (sum + 1) / 2 - .35)); }
+    // Diffuses Licht wie feDiffuseLighting (surfaceScale 14, kd 1.05, Azimut 225, Höhe 38), dann Bernstein-Tönung
+    const az = 225 * Math.PI / 180, el = 38 * Math.PI / 180, lx = Math.cos(az) * Math.cos(el), ly = Math.sin(az) * Math.cos(el), lz = Math.sin(el);
+    const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch; const c2 = cv.getContext('2d'), img = c2.createImageData(cw, ch), px = img.data;
+    const at = (x, y) => hgt[Math.min(ch - 1, Math.max(0, y)) * cw + Math.min(cw - 1, Math.max(0, x))];
+    for (let y = 0; y < ch; y++) for (let x = 0; x < cw; x++) {
+      const dx = (at(x + 1, y) - at(x - 1, y)) * S / 2, dy = (at(x, y + 1) - at(x, y - 1)) * S / 2;
+      const nx = -28 * dx, ny = -28 * dy, nl = Math.hypot(nx, ny, 1), dd = Math.max(0, 1.05 * (nx * lx + ny * ly + lz) / nl), i = (y * cw + x) * 4;
+      px[i] = .34 * Math.min(1, dd) * 255; px[i + 1] = .23 * Math.min(1, dd * .714) * 255; px[i + 2] = .11 * Math.min(1, dd * .259) * 255; px[i + 3] = 255; }
+    c2.putImageData(img, 0, 0); terrainURL = cv.toDataURL('image/png');
+  } catch (e) { terrainURL = ''; }
+  return terrainURL;
+}
+(window.requestIdleCallback || (f => setTimeout(f, 300)))(() => terrain());
 function mapSVG(here) {
   const W = 860, H = 620, P = PLACES;
   let seed = 7; const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
   const uid = 'm' + Math.floor(Math.random() * 1e6);
   let h = `<svg class="map" data-x="${here ? P[here].x : 430}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Karte der Drahtlande${here ? ', Tess ist bei ' + P[here].name : ''}">
   <defs>
-    <filter id="${uid}r" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".0085" numOctaves="6" seed="11" result="n"/>
-      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.4 0 0 0 -.35" result="hgt"/>
-      <feDiffuseLighting in="hgt" surfaceScale="14" diffuseConstant="1.05" lighting-color="#FFB642" result="lit"><feDistantLight azimuth="225" elevation="38"/></feDiffuseLighting>
-      <feColorMatrix in="lit" type="matrix" values=".34 0 0 0 0  0 .23 0 0 0  0 0 .11 0 0  0 0 0 0 1"/>
-    </filter>
     <pattern id="${uid}g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#FFB642" stroke-opacity=".07"/></pattern>
     <pattern id="${uid}G" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#FFB642" stroke-opacity=".14"/></pattern>
     <radialGradient id="${uid}v"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".6"/></radialGradient>
   </defs>
   <rect width="${W}" height="${H}" fill="#120d07"/>
-  <rect width="${W}" height="${H}" filter="url(#${uid}r)"/>`;
+  ${terrain() ? `<image href="${terrain()}" width="${W}" height="${H}" preserveAspectRatio="none"/>` : ''}`;
   // Salzsee und Senken: helle, flache Flächen
   h += `<path d="M306 366 L322 350 L350 344 L372 336 L404 340 L432 334 L462 344 L486 358 L480 378 L452 392 L420 398 L388 394 L356 400 L326 392 L310 380Z" fill="#C9A66B" fill-opacity=".22"/>`;
   
